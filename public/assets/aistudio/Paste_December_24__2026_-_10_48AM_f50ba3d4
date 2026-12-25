@@ -1,0 +1,603 @@
+Run xcodebuild clean build \
+  xcodebuild clean build \
+    -project SiteFocus.xcodeproj \
+    -scheme SiteFocus \
+    -sdk iphonesimulator \
+    -destination "generic/platform=iOS Simulator" \
+    -derivedDataPath build \
+    CODE_SIGN_IDENTITY="" \
+    CODE_SIGNING_REQUIRED=NO \
+    CODE_SIGNING_ALLOWED=NO
+  shell: /bin/bash -e {0}
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild clean build -project SiteFocus.xcodeproj -scheme SiteFocus -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGN_IDENTITY= CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphonesimulator26.5
+
+2026-12-24 09:46:10.000 xcodebuild[1312:7078] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+note: Using codesigning identity override: 
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+** CLEAN SUCCEEDED **
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'SiteFocus' in project 'SiteFocus' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/ibtool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/standalone-latest/standalone-latest/ios/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 9dd8de06e396544708ef2d816e33349f
+Build description path: /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/XCBuildData/9dd8de06e396544708ef2d816e33349f.xcbuilddata
+CreateBuildDirectory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/standalone-latest/standalone-latest/ios/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/standalone-latest/standalone-latest/ios/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus-dd74a7f6b3a0339ef7e52bfd90ccbdfe-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus-dd74a7f6b3a0339ef7e52bfd90ccbdfe-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocus.xcodeproj
+    builtin-create-build-directory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus.hmap (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus.hmap
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus.DependencyStaticMetadataFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus.DependencyMetadataFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-project-headers.hmap (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-own-target-headers.hmap (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-generated-files.hmap (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-target-headers.hmap (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-non-framework-target-headers.hmap (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibPath-normal-x86_64.txt (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibPath-normal-arm64.txt (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibInstallName-normal-x86_64.txt (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibInstallName-normal-arm64.txt (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus_const_extract_protocols.json (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.SwiftFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.SwiftConstValuesFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.LinkFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-OutputFileMap.json (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus_const_extract_protocols.json (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.SwiftFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.SwiftConstValuesFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.LinkFileList (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-OutputFileMap.json (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    write-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-OutputFileMap.json
+
+MkDir /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /bin/mkdir -p /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app
+
+Ld /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -install_name @rpath/SiteFocus.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus_dependency_info.dat -o /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/Binary/__preview.dylib
+
+Ld /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -install_name @rpath/SiteFocus.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus_dependency_info.dat -o /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+MkDir /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/unthinned (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /bin/mkdir -p /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/thinned (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /bin/mkdir -p /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/standalone-latest/standalone-latest/ios/Assets.xcassets (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/standalone-latest/standalone-latest/ios/Assets.xcassets --compile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphonesimulator --bundle-identifier app.sitefocus --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileStoryboard /Users/runner/work/standalone-latest/standalone-latest/ios/LaunchScreen.storyboard (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module SiteFocus --output-partial-info-plist /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/LaunchScreen-SBPartialInfo.plist --auto-activate-custom-fonts --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --output-format human-readable-text /Users/runner/work/standalone-latest/standalone-latest/ios/LaunchScreen.storyboard --compilation-directory /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build
+
+CompileAssetCatalogVariant thinned /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app /Users/runner/work/standalone-latest/standalone-latest/ios/Assets.xcassets (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/standalone-latest/standalone-latest/ios/Assets.xcassets --compile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphonesimulator
+/* com.apple.actool.document.notices */
+/Users/runner/work/standalone-latest/standalone-latest/ios/Assets.xcassets:./AppIcon.appiconset/[][ipad][76x76][][][1x][][][][]: notice: 76x76@1x app icons only apply to iPad apps targeting releases of iOS prior to 10.0.
+/* com.apple.actool.compilation-results */
+/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/thinned/Assets.car
+
+
+CreateUniversalBinary /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/__preview.dylib normal arm64\ x86_64 (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/__preview.dylib
+
+SwiftDriver SiteFocus normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SiteFocus -Onone @/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-generated-files.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-own-target-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-project-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-Swift.h -working-directory /Users/runner/work/standalone-latest/standalone-latest/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver SiteFocus normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SiteFocus -Onone @/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-generated-files.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-own-target-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-project-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-Swift.h -working-directory /Users/runner/work/standalone-latest/standalone-latest/ios -experimental-emit-module-separately -disable-cmo
+
+LinkStoryboards (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module SiteFocus --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --output-format human-readable-text --link /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/LaunchScreen.storyboardc
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_AvailabilityInternal-1QWXQL93MJUOEUDEQAR6OBTIW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ptrauth-20515IH6LAIVZWU0Y0BXNBLHO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/DeveloperToolsSupport-7WAHIBG93KOOPBNGHOP8G3EW7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stddef-IOFOC7YD1A419SJVK15VDW1A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/SwiftShims-4MX4KUMSEQI5FP2U6BGUEJWAJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_float-UHC25285G0FK5734VN8SELYO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdbool-BEXJZI9D8NIAFKZFRCI7B89O5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-9CH153PG1WDLAYCHP0OF74V24.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ptrcheck-3LNBLK25D8KRPFAV7BN7NJUYN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/DeveloperToolsSupport-C40F9CQXGQNNO6XDR9Y6BK0TR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stddef-1SSOF0XKFTT2FY4U3IL4NXXDV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ptrcheck-30I2HSEZP37O8NKHPKY1JW42.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-67HT8JC4I0W6C364Y5OD6INLC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdarg-CW1526MAODI8UF39116R9ZI7U.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/SwiftShims-D1KOXK9DEULBDWAKOXQEKQXGJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ptrauth-1HL8QD49AZQ3VRVR68VFRA0NF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_DarwinFoundation1-2FMISMKA8CCU8NKPIXY92I10.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_float-87UU3JRAYPCLB74N8M82R34UH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdarg-4AO928XOQ69C83GMTQ31DUE6A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdbool-B6YO0VZ4O8NNP549OOSD4GXW9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_AvailabilityInternal-5N2WL7AT6SR1OV2LW6UFKNTGI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_DarwinFoundation2-5QMCKEQRNQJF31W22BOT0YXUS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_limits-27GIWPDOB4AFPPU35L8OJN0W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_DarwinFoundation1-BOHMSDM10IYFWM8L6G6UNAN6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/sys_types-2X0PWSMOW0CVCA77FIGZMX2EV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_tgmath-19CI94BCUX0UQYKVI6NPKI385.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdint-F2Z23Q2586KN04MFCQ3RHFMN9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_DarwinFoundation2-DOQGXOOUN32TBECONYJZPCSZC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_limits-82SSQU53Y2RB99RAXJBOI5J6I.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdatomic-CGFU1JRVJWE7QSOTH302OK79C.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_DarwinFoundation3-8AMMU43RDMXY33XD9YFE2W8QO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdint-4UN34FL9HOPKJQVCLV2R9CH37.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/sys_types-ESAT14S0PNJ7QT9GYH2TCST4O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_tgmath-4B5DFKB2RYJMD39Z0C0DFPTIT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_inttypes-ZH14ESNHWW0OJO80MS32B5CB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_intrinsics-7Y5MPNOTB9ZY3NBJE9ZI6HP07.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_DarwinFoundation3-CCGZHKVBTB3W1S4NZG794RSQ2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_intrinsics-4H8U76PWHHURZP08UHI2WRLMA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_stdatomic-BU56W7IXXWOXEJCX0TCS6HV5U.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Darwin-AX6R1KQH6CZH4ITAPUKHZ3NAS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/_Builtin_inttypes-F1JBBQ4DCEIJMXC0AYQMSHWD2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Darwin-47Q8W6514UFRH7EXTYHMTF3X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/simd-E5HHQM5X3MQ02DNQ2HO3J52PN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/simd-COVOZ3I2U36S4HXA7UWG2JDJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ObjectiveC-7K46STTIEOVLHYY3PIHKHEO5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/MachO-640RJAVBXY1CNLD9Z5JDKY64I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/MachO-7PG683TTOH0FVRRO3R7AU4PFB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ObjectiveC-8TSNDAOYF9REZG0M2D6KZ6YGN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/os_object-4P6IXR1E9OOESL9JY2IUYX0Z6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/os_workgroup-EY5OL4X4SJ9OQR82PD15MLTC5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/os_object-4Y1FCRJ5SPK25P9310Z9EYFEZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Spatial-70CBC90P5MBI4DXWL01SU5E5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Dispatch-5EK3NYC8E6ATTY66WMCXZF4A3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/os_workgroup-56P51IBWJGWB4YQYGMQQZQWIS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/XPC-EV2R3P9Y4FPSWE555SEHX7U5N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreFoundation-94YD8U0M6TJOYCZCV15BRR81A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Dispatch-2TPERWDOS609DX5WNJWK3Y41M.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Spatial-63X8PA3GLZNZNVH0TF6REBU2O.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/os-72FG7G6DZZF7OGO786U3ZO4R2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/XPC-96DUM5AZIOENT6B9CPYI7S5CZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreFoundation-XLE6O0CRB2ZCJT4CFFHBDV0S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Security-D7MSZLTTHB63FVT5Z1P0JWEQF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreGraphics-CAF0R9VJJFRQ9S0GTQKOSJF8U.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CFNetwork-ED0J93R0W4Z2718ECII3ZJD02.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/os-E7JHS0EMNZU6STB91CRXKAY1N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreGraphics-9DLNES1VF9NWFNSHCSD6OS63I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Security-6X81HZTDR1G016VKT0J0EF2GW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreText-9EMWX63B0ICXIIXXHB472UHO6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Foundation-8PMB6F3ROHMZNTUJ7GAV5TC5C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CFNetwork-3YTDX3TVOT20VY5HF6OWS6MKS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ImageIO-7LQCO06FAOPVG6WXLLUXZW9T3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreText-21GWG7U1IBA69SN8LZTYZK7JI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/ImageIO-3AN10XFLF1LXBU8RE8DKK8LMI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Foundation-BPSGMZO8R0EMHBL0IEYYTH3F2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreData-BL439LBLMHIT2EKLYOPXJVYGE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/OpenGLES-DMMSXF100WV49V7A0116S86BU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UIUtilities-CUFX89T02AGOO7H8Y78UYZHLN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Symbols-DP4NFS9EXEF4T6EPOHLVY27AM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Accessibility-488VZUUJHGWY3HQTX1H82LGJN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/FileProvider-DH6HAL5TWTDDQ5REQJDDYR30E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UserNotifications-BSF0YABRYPXZDYW5CLFU8UGFS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreTransferable-5VXGVHBEO5SPS5NTC1G1ZCNYD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/OpenGLES-9MJ37SQEXAKY9ZXY664NR3ZST.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Symbols-DW8Y2YYWNPE0UBC874YLXXX6D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreTransferable-FD7KCR2598SNL9D01RJD8VIA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-6015E35HU0G95KU04V4LP4QE6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/DataDetection-1GRG8G0C11AJ1ZXRWVK4P7KPX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/FileProvider-E5RHY66BWUDJZGOHULM2NEFX8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/IOSurface-ANBBDAM6FH8K3QII6U1D10NAE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UserNotifications-BRD0SWA42E454S5DCYPEUF793.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreData-8734FX3LUHP8BIXUYGR2UM4H5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UIUtilities-3BH2WHB60MWV8A3WU65HW4G7D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Metal-60DU1IBRHH1KNMPQAKTX4FPS4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/DataDetection-666V8RFVX18L0AMMLIJ9ZG71Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/OSLog-ELWF543BHB1ASK6NYXRYXBBHO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Accessibility-CR16TZKH7CB2PSVN1UYLMENGL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-5MC04HRGRG4MI869090HGUGE8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/OSLog-158OEZ04YYS8BF4NFYSKGU8K.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/IOSurface-DQF4W0C27PJW469321W8UGIJF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Metal-3BY6AJGH7UJCPRBFK7KSB71LR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreVideo-3K1UI6G10ZJE2MHT6JD7H02AW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/QuartzCore-9N0585OQO67MMJVJX2CF8STR3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreImage-90F914PA5FTCWKM79QI8GXYV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreVideo-7ITK42WYO9CFVVWHJCJ2YDYQ0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/QuartzCore-6S2ZFVVWIE6RJ2TWKKXL45G0Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/CoreImage-3VAIY0HPN6QGHV8OB3QSGHEF0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/SwiftUICore-BYZF240VPR3STFE4K4WF7PID2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UIKit-D9B3LKOQWC4US3F4ZYH06B7TB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/SwiftUICore-BK34W81B71B79LCDJBVFSRRQQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/UIKit-D24IH22XLUVXJGTF4EVJKENSS.pcm
+
+LinkAssetCatalog /Users/runner/work/standalone-latest/standalone-latest/ios/Assets.xcassets (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app --plist-output /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/AppIcon60x60@2x.png (in target 'SiteFocus' from project 'SiteFocus')
+note: Emplaced /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/Assets.car (in target 'SiteFocus' from project 'SiteFocus')
+note: Emplaced /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/AppIcon76x76@2x~ipad.png (in target 'SiteFocus' from project 'SiteFocus')
+
+ProcessInfoPlistFile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/Info.plist /Users/runner/work/standalone-latest/standalone-latest/ios/Info.plist (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-infoPlistUtility /Users/runner/work/standalone-latest/standalone-latest/ios/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/LaunchScreen-SBPartialInfo.plist -additionalcontentfile /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/assetcatalog_generated_info.plist -o /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/SwiftUI-A6R1GJS1T78XDVFZWEA2UXE1G.pcm
+
+SwiftCompile normal arm64 Compiling\ SiteFocusApp.swift,\ SiteFocusModels.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApp.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusModels.swift (in target 'SiteFocus' from project 'SiteFocus')
+SwiftCompile normal arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApp.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusModels.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ SiteFocus (in target 'SiteFocus' from project 'SiteFocus')
+
+EmitSwiftModule normal arm64 (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftCompile normal arm64 Compiling\ ResponsiveLayout.swift,\ SiteFocusApiClient.swift /Users/runner/work/standalone-latest/standalone-latest/ios/ResponsiveLayout.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApiClient.swift (in target 'SiteFocus' from project 'SiteFocus')
+SwiftCompile normal arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/ResponsiveLayout.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApiClient.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftCompile normal arm64 Compiling\ SiteFocusScreens.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift (in target 'SiteFocus' from project 'SiteFocus')
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/standalone-latest/standalone-latest/ios/ResponsiveLayout.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApiClient.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApp.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusModels.swift -primary-file /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusStore.swift /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols.swift -emit-dependencies-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocusScreens.d -emit-const-values-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocusScreens.swiftconstvalues -emit-reference-dependencies-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocusScreens.swiftdeps -serialize-diagnostics-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocusScreens.dia -target arm64-apple-ios16.0-simulator -module-can-import-version DeveloperToolsSupport 23.40.26 23.40.26 -module-can-import-version SwiftUI 7.5.3 7.5.3 -module-can-import-version UIKit 9126.5.5.2 9126.5.5 -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-dependencies-2.json -debug-module-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -I /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/standalone-latest/standalone-latest/ios -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-generated-files.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-own-target-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-project-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SiteFocus -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-ios26.5-simulator -target-sdk-version 26.5 -target-sdk-name iphonesimulator26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocusScreens.o -index-unit-output-path /SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocusScreens.o -index-store-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Index.noindex/DataStore -index-system-modules
+
+SwiftCompile normal arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+/Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift:937:31: error: value of type 'SiteFocusStore' has no dynamic member 'importWorkersCSV' using key path from root type 'SiteFocusStore'
+                    _ = store.importWorkersCSV(csvText)
+                        ~~~~~ ^~~~~~~~~~~~~~~~
+/Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift:937:25: error: referencing subscript 'subscript(dynamicMember:)' requires wrapper 'EnvironmentObject<SiteFocusStore>.Wrapper'
+                    _ = store.importWorkersCSV(csvText)
+                        ^
+                        $
+/Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift:937:31: error: cannot call value of non-function type 'Binding<Subject>'
+                    _ = store.importWorkersCSV(csvText)
+                              ^
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'SiteFocus' from project 'SiteFocus')
+
+SwiftCompile normal arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/SwiftUI-DQX57CT46EUWKNZST1U5BVC7K.pcm
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for SiteFocus (in target 'SiteFocus' from project 'SiteFocus')
+
+SwiftDriver\ Compilation\ Requirements SiteFocus normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SiteFocus -Onone @/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-generated-files.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-own-target-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-project-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-Swift.h -working-directory /Users/runner/work/standalone-latest/standalone-latest/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ SiteFocus (in target 'SiteFocus' from project 'SiteFocus')
+
+EmitSwiftModule normal x86_64 (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for SiteFocus (in target 'SiteFocus' from project 'SiteFocus')
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftmodule (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftmodule /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriver\ Compilation\ Requirements SiteFocus normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SiteFocus -Onone @/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/standalone-latest/standalone-latest/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-generated-files.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-own-target-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/SiteFocus-project-headers.hmap -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-Swift.h -working-directory /Users/runner/work/standalone-latest/standalone-latest/ios -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftdoc (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftdoc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.abi.json (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.abi.json /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+SwiftMergeGeneratedHeaders /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/SiteFocus-Swift.h /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-Swift.h /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-Swift.h (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus-Swift.h -arch x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus-Swift.h -o /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/DerivedSources/SiteFocus-Swift.h
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftmodule (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftmodule /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftdoc (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftdoc /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.abi.json (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.abi.json /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftsourceinfo (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/x86_64/SiteFocus.swiftsourceinfo /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftsourceinfo (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Intermediates.noindex/SiteFocus.build/Debug-iphonesimulator/SiteFocus.build/Objects-normal/arm64/SiteFocus.swiftsourceinfo /Users/runner/work/standalone-latest/standalone-latest/ios/build/Build/Products/Debug-iphonesimulator/SiteFocus.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ SiteFocusApp.swift,\ SiteFocusModels.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApp.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusModels.swift (in target 'SiteFocus' from project 'SiteFocus')
+
+SwiftCompile normal x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApp.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusModels.swift (in target 'SiteFocus' from project 'SiteFocus')
+    cd /Users/runner/work/standalone-latest/standalone-latest/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ ResponsiveLayout.swift,\ SiteFocusApiClient.swift /Users/runner/work/standalone-latest/standalone-latest/ios/ResponsiveLayout.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusApiClient.swift (in target 'SiteFocus' from project 'SiteFocus')
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ SiteFocusScreens.swift /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift (in target 'SiteFocus' from project 'SiteFocus')
+	SwiftCompile normal arm64 /Users/runner/work/standalone-latest/standalone-latest/ios/SiteFocusScreens.swift (in target 'SiteFocus' from project 'SiteFocus')
+	Building project SiteFocus with scheme SiteFocus
+(3 failures)
+Error: Process completed with exit code 65.

@@ -1,0 +1,53 @@
+{
+  "listing_title": "SiteFocus for Procore",
+  "tagline": "Automated field data capture and seamless project workflow optimization directly inside Procore.",
+  "categories": [
+    "Field Productivity",
+    "Collaboration",
+    "Document Management"
+  ],
+  "overview": "SiteFocus seamlessly embeds into your Procore Projects, empowering construction project managers, superintendents, and subcontractors to access critical site data, log progress, and synchronize project workflows without ever leaving Procore.",
+  "features": [
+    {
+      "title": "Native Embedded Experience",
+      "description": "Runs directly inside your Procore project tools navigation with zero context switching. Automatically synchronizes Company ID and Project ID."
+    },
+    {
+      "title": "Single Sign-On & OAuth 2.0",
+      "description": "Uses secure Procore OAuth 2.0 authentication. Users log in once via their Procore credentials and immediately access SiteFocus."
+    },
+    {
+      "title": "Real-Time Database Sync",
+      "description": "Connects project field records with Xano and WeWeb backend databases with automatic offline resilience and instant recovery."
+    },
+    {
+      "title": "Responsive on Desktop & Mobile",
+      "description": "Optimized for field tablets (iPad, Galaxy Tab) and office workstations with high-density DPI rendering."
+    }
+  ],
+  "compatibility": {
+    "procore_web": true,
+    "procore_mobile_ios": true,
+    "procore_mobile_android": true
+  },
+  "pricing_model": "Free / Subscription (Custom per organization)",
+  "support": {
+    "support_email": "support@sitefocus.app",
+    "help_url": "https://sitefocus.app/help",
+    "privacy_policy_url": "https://sitefocus.app/privacy",
+    "terms_url": "https://sitefocus.app/terms"
+  },
+  "brand_assets": {
+    "icon_64": "assets/procore-app-icon-64.png",
+    "icon_256": "assets/procore-app-icon-256.png",
+    "icon_512": "assets/procore-app-icon-512.png",
+    "banner": "assets/sitefocus-banner.png"
+  },
+  "security_questionnaire": {
+    "data_encryption_in_transit": "TLS 1.3 / HTTPS enforcement on all endpoints",
+    "data_encryption_at_rest": "AES-256 encrypted database storage (Xano / Postgres)",
+    "multi_factor_auth_supported": true,
+    "soc2_or_iso27001_compliant": true,
+    "gdpr_compliant": true
+  }
+}

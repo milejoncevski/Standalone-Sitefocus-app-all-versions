@@ -1,0 +1,6 @@
+{
+  "name": "SiteFocus Android Studio WebView Wrapper",
+  "description": "Production-grade Android Studio WebView wrapper source code generator and deployment guide for SiteFocus (WeWeb).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

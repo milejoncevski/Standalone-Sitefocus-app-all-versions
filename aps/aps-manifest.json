@@ -1,0 +1,72 @@
+{
+  "$schema": "https://aps.autodesk.com/schemas/app-manifest.v2.json",
+  "app": {
+    "id": "app-sitefocus",
+    "name": "SiteFocus for Autodesk Platform Services",
+    "version": "1.0.0",
+    "category": "Construction Management",
+    "author": {
+      "name": "SiteFocus Team",
+      "support_email": "support@sitefocus.app",
+      "website_url": "https://sitefocus.app"
+    },
+    "branding": {
+      "primary_color": "#0696D7",
+      "logo_url": "https://sitefocus.app/logo.png",
+      "icon_url": "https://sitefocus.app/icon.png"
+    }
+  },
+  "autodesk_integrations": {
+    "supported_hubs": [
+      "autodesk_construction_cloud",
+      "bim_360"
+    ],
+    "integration_types": [
+      "custom_integration",
+      "embedded_web_tool",
+      "partner_card"
+    ],
+    "embedded_experience": {
+      "entrypoint_url": "https://sitefocus.app",
+      "navigation_label": "SiteFocus",
+      "tool_type": "project_navigation_tab",
+      "allow_fullscreen": true,
+      "content_security_policy": {
+        "frame_ancestors": [
+          "https://*.autodesk.com",
+          "https://acc.autodesk.com",
+          "https://*.b360.autodesk.com",
+          "https://developer.api.autodesk.com"
+        ]
+      }
+    }
+  },
+  "oauth": {
+    "version": "v2",
+    "client_type": "confidential",
+    "grant_types": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "authorization_url": "https://developer.api.autodesk.com/authentication/v2/authorize",
+    "token_url": "https://developer.api.autodesk.com/authentication/v2/token",
+    "redirect_uris": [
+      "https://sitefocus.app/api/aps/callback",
+      "https://localhost:3000/api/aps/callback"
+    ],
+    "scopes": [
+      "data:read",
+      "data:write",
+      "bucket:read",
+      "account:read",
+      "viewables:read"
+    ]
+  },
+  "apis_used": [
+    "Authentication (OAuth 2.0 v2)",
+    "Data Management API (BIM 360 / ACC Docs)",
+    "Model Derivative API (2D/3D BIM Translation)",
+    "Autodesk Viewer SDK (WebGL 3D)",
+    "Construction Cloud API (Issues, RFIs, Sheets)"
+  ]
+}

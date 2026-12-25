@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developers.procore.com/schemas/app-manifest.v1.json",
+  "app": {
+    "id": "app-sitefocus",
+    "name": "SiteFocus",
+    "version": "1.0.0",
+    "category": "Field Productivity",
+    "author": {
+      "name": "SiteFocus Team",
+      "support_email": "support@sitefocus.app",
+      "website_url": "https://sitefocus.app"
+    },
+    "branding": {
+      "primary_color": "#F15D22",
+      "logo_url": "https://sitefocus.app/logo.png",
+      "icon_url": "https://sitefocus.app/icon.png"
+    }
+  },
+  "integration": {
+    "type": "embedded_experience",
+    "entrypoint_url": "https://sitefocus.app",
+    "embed_locations": [
+      "project_tool",
+      "company_tool"
+    ],
+    "ui": {
+      "title": "SiteFocus",
+      "navigation_label": "SiteFocus",
+      "icon_name": "construction",
+      "min_width": "320px",
+      "responsive": true,
+      "allow_fullscreen": true
+    },
+    "content_security_policy": {
+      "frame_ancestors": [
+        "https://*.procore.com",
+        "https://app.procore.com",
+        "https://login.procore.com"
+      ]
+    }
+  },
+  "oauth": {
+    "client_type": "confidential",
+    "grant_types": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "redirect_uris": [
+      "https://sitefocus.app/api/procore/callback",
+      "https://localhost:3000/api/procore/callback"
+    ],
+    "scopes": [
+      "read:projects",
+      "read:users",
+      "read:daily_logs",
+      "write:daily_logs",
+      "read:drawings",
+      "read:punch_items"
+    ],
+    "authorization_url": "https://login.procore.com/oauth/authorize",
+    "token_url": "https://login.procore.com/oauth/token"
+  },
+  "webhooks": {
+    "version": "v2",
+    "target_url": "https://sitefocus.app/api/procore/webhooks",
+    "subscriptions": [
+      {
+        "resource": "Project",
+        "events": [
+          "create",
+          "update"
+        ]
+      },
+      {
+        "resource": "DailyLog",
+        "events": [
+          "create",
+          "update"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "listing_title": "SiteFocus for Autodesk Construction Cloud (ACC) & BIM 360",
+  "tagline": "Field management workflow automation and live project coordination connected to Autodesk Construction Cloud.",
+  "categories": [
+    "Construction Management",
+    "Collaboration",
+    "Document Management",
+    "BIM & Field"
+  ],
+  "overview": "SiteFocus embeds directly into Autodesk Construction Cloud (ACC) and BIM 360 projects. Empower project managers, BIM coordinators, and field superintendents to capture field observations, track status, and coordinate site tasks without context-switching outside Autodesk.",
+  "features": [
+    {
+      "title": "ACC & BIM 360 Custom Integration",
+      "description": "Runs inside Autodesk Construction Cloud project navigation tabs and Partner Cards with automatic Hub ID and Project ID context synchronization."
+    },
+    {
+      "title": "Autodesk OAuth 2.0 Single Sign-On",
+      "description": "Enterprise-grade 3-legged authentication with PKCE. Construction team members log in seamlessly using their official Autodesk accounts."
+    },
+    {
+      "title": "BIM Model & Drawing Linking",
+      "description": "Connect field records directly with 2D drawings and 3D Revit models translated via Autodesk Model Derivative API."
+    },
+    {
+      "title": "Instant Database Persistence",
+      "description": "Syncs with WeWeb and Xano backend databases with full offline recovery and high-availability enterprise resilience."
+    }
+  ],
+  "compatibility": {
+    "autodesk_construction_cloud": true,
+    "autodesk_build": true,
+    "autodesk_docs": true,
+    "autodesk_bim_collaborate": true,
+    "bim_360_docs": true
+  },
+  "pricing_model": "Free Trial / Custom Enterprise Subscription",
+  "support": {
+    "support_email": "support@sitefocus.app",
+    "help_url": "https://sitefocus.app/help",
+    "privacy_policy_url": "https://sitefocus.app/privacy",
+    "terms_url": "https://sitefocus.app/terms"
+  },
+  "brand_assets": {
+    "icon_256": "assets/aps-app-icon-256.png",
+    "icon_512": "assets/aps-app-icon-512.png",
+    "banner": "assets/sitefocus-banner.png"
+  },
+  "security_review": {
+    "data_in_transit": "TLS 1.3 / HTTPS enforced",
+    "data_at_rest": "AES-256 encrypted storage",
+    "multi_factor_authentication": true,
+    "csp_compliant": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "SiteFocus",
+  "slug": "app.sitefocus",
+  "version": "2.0.0-standalone",
+  "architecture": "react-spa-no-weweb",
+  "platform": "autodesk_acc_bim360",
+  "category": "Construction Management",
+  "responsiveBreakpoints": [
+    "360px",
+    "390px",
+    "430px",
+    "768px",
+    "1024px",
+    "1440px"
+  ],
+  "screens": [
+    "Projects",
+    "Project Overview",
+    "Workforce Trends",
+    "Workers (Badge MAC + CSV Bulk Upload)",
+    "Locate Workers",
+    "Organizations (Add & Edit Drawers)",
+    "Group Message (SMS/MMS)",
+    "Monitors (Add Monitor Drawer)"
+  ]
+}

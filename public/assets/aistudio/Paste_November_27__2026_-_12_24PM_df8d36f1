@@ -1,0 +1,339 @@
+Run echo "App Store Connect API credentials detected."
+App Store Connect API credentials detected.
+Starting automated Fastlane TestFlight distribution...
+[11:21:30]: Get started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile
+[11:21:30]: fastlane 2.242.0 (Ruby 3.4.13, gem)
+[11:21:31]: Sending anonymous analytics information
+[11:21:31]: Learn more at https://docs.fastlane.tools/#metrics
+[11:21:31]: No personal or sensitive data is sent.
+[11:21:31]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
+[11:21:31]: ---------------------------
+[11:21:31]: --- Step: opt_out_usage ---
+[11:21:31]: ---------------------------
+[11:21:31]: Disabled upload of used actions
+[11:21:31]: ------------------------------
+[11:21:31]: --- Step: default_platform ---
+[11:21:31]: ------------------------------
+[11:21:31]: Driving the lane 'ios beta' 🚀
+[11:21:31]: ---------------------------------------
+[11:21:31]: --- Step: app_store_connect_api_key ---
+[11:21:31]: ---------------------------------------
+[11:21:31]: -----------------------------
+[11:21:31]: --- Step: create_keychain ---
+[11:21:31]: -----------------------------
+[11:21:31]: Found keychain '/Users/runner/Library/Keychains/ci_keychain-db' in list-keychains, adding to search list skipped
+[11:21:31]: Retrieving signing certificate from Apple Developer Portal...
+[11:21:31]: ------------------------------
+[11:21:31]: --- Step: get_certificates ---
+[11:21:31]: ------------------------------
+
++--------------------------------------------------------------------------+
+|                         Summary for cert 2.242.0                         |
++-------------------------+------------------------------------------------+
+| api_key                 | API_KEY_REDACTED                               |
+| keychain_path           | /Users/runner/Library/Keychains/ci_keychain-db |
+| keychain_password       | KEYCHAIN_PASSWORD_REDACTED                     |
+| development             | false                                          |
+| force                   | false                                          |
+| generate_apple_certs    | true                                           |
+| team_id                 | 2W8PDVJT69                                     |
+| skip_set_partition_list | false                                          |
+| platform                | ios                                            |
++-------------------------+------------------------------------------------+
+
+[11:21:31]: Creating authorization token for App Store Connect API
+[11:21:31]: Couldn't find an existing certificate... creating a new one
+[11:21:32]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
+[11:21:32]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
+[11:21:32]: Successfully generated M94L42C7NX which was imported to the local machine.
+[11:21:32]: Verifying the certificate is properly installed locally...
+[11:21:32]: Successfully installed certificate M94L42C7NX
+[11:21:32]: Use signing certificate 'M94L42C7NX' from now on!
+[11:21:32]: --------------------------------------
+[11:21:32]: --- Step: get_provisioning_profile ---
+[11:21:32]: --------------------------------------
+
++--------------------------------------------------------+
+|                Summary for sigh 2.242.0                |
++-------------------------------------+------------------+
+| api_key                             | API_KEY_REDACTED |
+| app_identifier                      | app.sitefocus    |
+| adhoc                               | false            |
+| developer_id                        | false            |
+| development                         | false            |
+| skip_install                        | false            |
+| force                               | false            |
+| include_mac_in_profiles             | false            |
+| offline_profile                     | false            |
+| team_id                             | 2W8PDVJT69       |
+| ignore_profiles_with_different_name | false            |
+| cert_id                             | M94L42C7NX       |
+| skip_fetch_profiles                 | false            |
+| include_all_certificates            | false            |
+| skip_certificate_verification       | false            |
+| platform                            | ios              |
+| readonly                            | false            |
+| fail_on_name_taken                  | false            |
++-------------------------------------+------------------+
+
+[11:21:32]: Creating authorization token for App Store Connect API
+[11:21:32]: Fetching profiles...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795182114' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795518882' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795518709' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795007083' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795520385' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795519069' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795005890' is not valid, skipping this one...
+[11:21:33]: Provisioning Profile 'app.sitefocus AppStore 1795092678' is not valid, skipping this one...
+[11:21:33]: Verifying certificates...
+[11:21:33]: No existing profiles found, that match the certificates you have installed locally! Creating a new provisioning profile for you
+[11:21:34]: The name 'app.sitefocus AppStore' is already taken, using another one.
+[11:21:34]: Creating new provisioning profile for 'app.sitefocus' with name 'app.sitefocus AppStore 1795778494' for 'ios' platform
+[11:21:35]: Downloading provisioning profile...
+[11:21:35]: Successfully downloaded provisioning profile...
+[11:21:35]: Installing provisioning profile...
+/Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/AppStore_app.sitefocus.mobileprovision
+[11:21:35]: Setting Provisioning Profile type to 'app-store'
+[11:21:35]: Targeting Apple Developer Team ID: 2W8PDVJT69 (Version 1.0, Build 7)
+[11:21:35]: -----------------------
+[11:21:35]: --- Step: build_app ---
+[11:21:35]: -----------------------
+[11:21:35]: Resolving Swift Package Manager dependencies...
+[11:21:35]: $ xcodebuild -resolvePackageDependencies -scheme SiteFocus -project SiteFocus.xcodeproj
+[11:21:36]: ▸ Command line invocation:
+[11:21:36]: ▸     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme SiteFocus -project SiteFocus.xcodeproj
+[11:21:36]: ▸ 2026-11-27 11:21:36.694 xcodebuild[1817:9389] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+[11:21:36]: ▸ resolved source packages: 
+[11:21:36]: $ xcodebuild -showBuildSettings -scheme SiteFocus -project SiteFocus.xcodeproj 2>&1
+[11:21:38]: Detected provisioning profile mapping: {"app.sitefocus": "app.sitefocus AppStore 1795778494"}
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                              Summary for gym 2.242.0                                                                               |
++---------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+| project                                           | SiteFocus.xcodeproj                                                                                                            |
+| scheme                                            | SiteFocus                                                                                                                      |
+| export_method                                     | app-store                                                                                                                      |
+| export_options.method                             | app-store                                                                                                                      |
+| export_options.signingStyle                       | manual                                                                                                                         |
+| export_options.provisioningProfiles.app.sitefocus | app.sitefocus AppStore 1795778494                                                                                              |
+| export_options.teamID                             | 2W8PDVJT69                                                                                                                     |
+| output_directory                                  | dist                                                                                                                           |
+| output_name                                       | SiteFocus                                                                                                                      |
+| clean                                             | true                                                                                                                           |
+| xcargs                                            | CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=7 DEVELOPMENT_TEAM=2W8PDVJT69 |
+| silent                                            | false                                                                                                                          |
+| skip_package_ipa                                  | false                                                                                                                          |
+| skip_package_pkg                                  | false                                                                                                                          |
+| build_path                                        | /Users/runner/Library/Developer/Xcode/Archives/2026-11-27                                                                      |
+| result_bundle                                     | false                                                                                                                          |
+| buildlog_path                                     | ~/Library/Logs/gym                                                                                                             |
+| destination                                       | generic/platform=iOS                                                                                                           |
+| xcodebuild_formatter                              | xcbeautify                                                                                                                     |
+| build_timing_summary                              | false                                                                                                                          |
+| skip_profile_detection                            | false                                                                                                                          |
+| xcodebuild_command                                | xcodebuild                                                                                                                     |
+| skip_package_dependencies_resolution              | false                                                                                                                          |
+| disallow_xcodebuild_settings_lookup               | false                                                                                                                          |
+| disable_package_automatic_updates                 | false                                                                                                                          |
+| skip_package_repository_fetches                   | false                                                                                                                          |
+| use_system_scm                                    | false                                                                                                                          |
+| generate_appstore_info                            | false                                                                                                                          |
+| xcode_path                                        | /Applications/Xcode_26.6.app                                                                                                   |
++---------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+
+[11:21:38]: $ set -o pipefail && xcodebuild -scheme SiteFocus -project SiteFocus.xcodeproj -destination generic/platform\=iOS -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-11-27/SiteFocus\ 2026-11-27\ 11.21.38.xcarchive CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=7 DEVELOPMENT_TEAM=2W8PDVJT69 clean archive | tee /Users/runner/Library/Logs/gym/SiteFocus-SiteFocus.log | xcbeautify
+[11:21:38]: ▸ ----- xcbeautify -----
+[11:21:38]: ▸ Version: 3.2.1
+[11:21:38]: ▸ ----------------------
+[11:21:38]: ▸ 2026-11-27 11:21:38.969 xcodebuild[1837:9537] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+[11:21:39]: ▸ Clean Succeeded
+[11:21:39]: ▸ note: Building targets in dependency order
+[11:21:39]: ▸ note: Target dependency graph (1 target)
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.DependencyStaticMetadataFileList
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.hmap
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.DependencyMetadataFileList
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-project-headers.hmap
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-own-target-headers.hmap
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-generated-files.hmap
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-all-target-headers.hmap
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-all-non-framework-target-headers.hmap
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus_const_extract_protocols.json
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.SwiftFileList
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.SwiftConstValuesFileList
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.LinkFileList
+[11:21:40]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-OutputFileMap.json
+[11:21:40]: ▸ [SiteFocus] Generate Asset Symbols Assets.xcassets
+[11:21:40]: ▸ [SiteFocus] Compiling LaunchScreen.storyboard
+[11:21:42]: ▸ note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/SiteFocus-biezyzmrlqerlyehwqsdjniazgjr/Build/Intermediates.noindex/ArchiveIntermediates/SiteFocus/InstallationBuildProductsLocation/Applications/SiteFocus.app/Assets.car (in target 'SiteFocus' from project 'SiteFocus')
+[11:21:42]: ▸ note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/SiteFocus-biezyzmrlqerlyehwqsdjniazgjr/Build/Intermediates.noindex/ArchiveIntermediates/SiteFocus/InstallationBuildProductsLocation/Applications/SiteFocus.app/AppIcon76x76@2x~ipad.png (in target 'SiteFocus' from project 'SiteFocus')
+[11:21:42]: ▸ note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/SiteFocus-biezyzmrlqerlyehwqsdjniazgjr/Build/Intermediates.noindex/ArchiveIntermediates/SiteFocus/InstallationBuildProductsLocation/Applications/SiteFocus.app/AppIcon60x60@2x.png (in target 'SiteFocus' from project 'SiteFocus')
+[11:21:42]: ▸ [SiteFocus] Processing Info.plist
+[11:21:45]: ▸ [SiteFocus] Copy arm64-apple-ios.swiftdoc -> SiteFocus.swiftdoc
+[11:21:45]: ▸ [SiteFocus] Copy arm64-apple-ios.swiftmodule -> SiteFocus.swiftmodule
+[11:21:45]: ▸ [SiteFocus] Copy arm64-apple-ios.abi.json -> SiteFocus.abi.json
+[11:21:45]: ▸ [SiteFocus] Linking SiteFocus
+[11:21:46]: ▸ [SiteFocus] Extract App Intents Metadata
+[11:21:46]: ▸ [SiteFocus] Generating SiteFocus.app.dSYM
+[11:21:46]: ▸ [SiteFocus] RegisterExecutionPolicyException SiteFocus.app
+[11:21:46]: ▸ [SiteFocus] Validate SiteFocus.app
+[11:21:46]: ▸ ::warning ::All interface orientations must be supported unless the app requires full screen. (in target 'SiteFocus' from project 'SiteFocus')
+[11:21:46]: ▸ ::warning ::A launch configuration or launch storyboard or xib must be provided unless the app requires full screen. (in target 'SiteFocus' from project 'SiteFocus')
+[11:21:46]: ▸ [SiteFocus] Touching SiteFocus.app
+[11:21:46]: ▸ Archive Succeeded
+[11:21:46]: Generated plist file with the following values:
+[11:21:46]: ▸ -----------------------------------------
+[11:21:46]: ▸ {
+[11:21:46]: ▸   "method": "app-store",
+[11:21:46]: ▸   "signingStyle": "manual",
+[11:21:46]: ▸   "provisioningProfiles": {
+[11:21:46]: ▸     "app.sitefocus": "app.sitefocus AppStore 1795778494"
+[11:21:46]: ▸   },
+[11:21:46]: ▸   "teamID": "2W8PDVJT69"
+[11:21:46]: ▸ }
+[11:21:46]: ▸ -----------------------------------------
+[11:21:46]: $ /usr/bin/xcrun /opt/homebrew/lib/ruby/gems/3.4.0/gems/fastlane-2.242.0/gym/lib/assets/wrap_xcodebuild/xcbuild-safe.sh -exportArchive -exportOptionsPlist /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gym_config20261127-1648-6qd250.plist -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-11-27/SiteFocus\ 2026-11-27\ 11.21.38.xcarchive -exportPath /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gym_output20261127-1648-9s1qn9 CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=7 DEVELOPMENT_TEAM=2W8PDVJT69 
+[11:21:47]: Compressing 1 dSYM(s)
+[11:21:47]: $ cd /Users/runner/Library/Developer/Xcode/Archives/2026-11-27/SiteFocus\ 2026-11-27\ 11.21.38.xcarchive/dSYMs && zip -r /Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/dist/SiteFocus.app.dSYM.zip *.dSYM
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/ (stored 0%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/ (stored 0%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/ (stored 0%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/Relocations/ (stored 0%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/Relocations/aarch64/SiteFocus.yml (deflated 84%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/DWARF/SiteFocus (deflated 62%)
+[11:21:47]: ▸   adding: SiteFocus.app.dSYM/Contents/Info.plist (deflated 52%)
+
+[11:21:47]: Successfully exported and compressed dSYM file
+[11:21:47]: Successfully exported and signed the ipa file:
+[11:21:47]: /Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/dist/SiteFocus.ipa
+[11:21:47]: ----------------------------------
+[11:21:47]: --- Step: upload_to_testflight ---
+[11:21:47]: ----------------------------------
+[11:21:47]: Creating authorization token for App Store Connect API
+[11:21:48]: Ready to upload new build to TestFlight (App: 6831529054)...
+[11:21:48]: Going to upload updated app to App Store Connect
+[11:21:48]: This might take a few minutes. Please don't interrupt the script.
+[11:23:11]: [altool] Running altool at path '/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+[11:23:11]: [altool] 
+
+[11:23:11]: [altool] 2026-11-27 11:23:11.811 ERROR: [ContentDelivery.Uploader.8FD02C300] 
+
+[11:23:11]: [altool] =======================================
+
+[11:23:11]: [altool] UPLOAD FAILED with 2 errors, 1 warning
+
+[11:23:11]: [altool] =======================================
+
+[11:23:11]: [altool] Failed to upload package.
+
+[11:23:11]: [altool] 2026-11-27 11:23:11.813 ERROR: [altool.8FD02C300] Invalid bundle. No orientations were specified in the app.sitefocus bundle. To support iPad multitasking, specify the “UIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight” orientations for the UISupportedInterfaceOrientations Info.plist key. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations. (90474) The server’s response was: ‘{
+
+[11:23:11]: [altool]     code = 90474;
+
+[11:23:11]: [altool]     description = "Invalid bundle. No orientations were specified in the app.sitefocus bundle. To support iPad multitasking, specify the \U201cUIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight\U201d orientations for the UISupportedInterfaceOrientations Info.plist key. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations.";
+
+[11:23:11]: [altool] }’.
+
+[11:23:11]: [altool]    NSUnderlyingError : A server error occurred. (-19241)
+
+[11:23:11]: [altool]       code : 90474
+
+[11:23:11]: [altool]       description : Invalid bundle. No orientations were specified in the app.sitefocus bundle. To support iPad multitasking, specify the “UIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight” orientations for the UISupportedInterfaceOrientations Info.plist key. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations.
+
+[11:23:11]: [altool]    iris-code : 90474
+
+[11:23:11]: [altool] Invalid bundle. Apps that support Multitasking on iPad must provide the app’s launch screen using an Xcode storyboard, or using UILaunchScreen if the app’s MinimumOSVersion is 14 or higher. Verify that the UILaunchStoryboardName key is included in your app.sitefocus bundle if you’re using a storyboard. For details, see: https://developer.apple.com/documentation/bundleresources/information_property_list/uilaunchstoryboardname (90475) The server’s response was: ‘{
+
+[11:23:11]: [altool]     code = 90475;
+
+[11:23:11]: [altool]     description = "Invalid bundle. Apps that support Multitasking on iPad must provide the app\U2019s launch screen using an Xcode storyboard, or using UILaunchScreen if the app\U2019s MinimumOSVersion is 14 or higher. Verify that the UILaunchStoryboardName key is included in your app.sitefocus bundle if you\U2019re using a storyboard. For details, see: https://developer.apple.com/documentation/bundleresources/information_property_list/uilaunchstoryboardname";
+
+[11:23:11]: [altool] }’.
+
+[11:23:11]: [altool]    NSUnderlyingError : A server error occurred. (-19241)
+
+[11:23:11]: [altool]       code : 90475
+
+[11:23:11]: [altool]       description : Invalid bundle. Apps that support Multitasking on iPad must provide the app’s launch screen using an Xcode storyboard, or using UILaunchScreen if the app’s MinimumOSVersion is 14 or higher. Verify that the UILaunchStoryboardName key is included in your app.sitefocus bundle if you’re using a storyboard. For details, see: https://developer.apple.com/documentation/bundleresources/information_property_list/uilaunchstoryboardname
+
+[11:23:11]: [altool]    iris-code : 90475
+
+[11:23:11]: [altool] 
+
+[11:23:11]: [altool] 2026-11-27 11:23:11.815  WARN: [altool.8FD02C300] SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
+
+[11:23:11]: [altool]    server_warning : 
+
+[11:23:11]: [altool]       code : 90725
+
+[11:23:11]: [altool]       description : SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+
+[11:23:11]: [altool] 
+
+[11:23:11]: [altool] 2026-11-27 11:23:11.817 ERROR: [altool.1058F2E70] ExitFailure (31)
+
+[11:23:11]: Application Loader output above ^
+[11:23:11]: [ContentDelivery.Uploader.8FD02C300] 
+
+[11:23:11]: [altool.8FD02C300] Invalid bundle. No orientations were specified in the app.sitefocus bundle. To support iPad multitasking, specify the “UIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight” orientations for the UISupportedInterfaceOrientations Info.plist key. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations. (90474) The server’s response was: ‘{
+
+[11:23:11]: [altool.1058F2E70] ExitFailure (31)
+
+[11:23:11]: The call to the altool completed with a non-zero exit status: 1. This indicates a failure.
+[11:23:11]: Could not download/upload from App Store Connect!
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                    Lane Context                                                                     |
++---------------------------+-------------------------------------------------------------------------------------------------------------------------+
+| DEFAULT_PLATFORM          | ios                                                                                                                     |
+| PLATFORM_NAME             | ios                                                                                                                     |
+| LANE_NAME                 | ios beta                                                                                                                |
+| KEYCHAIN_PATH             | ~/Library/Keychains/ci_keychain                                                                                         |
+| ORIGINAL_DEFAULT_KEYCHAIN | /Users/runner/Library/Keychains/login.keychain-db                                                                       |
+| CERT_FILE_PATH            | /Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/M94L42C7NX.cer                             |
+| CERT_CERTIFICATE_ID       | M94L42C7NX                                                                                                              |
+| SIGH_PROFILE_PATH         | /Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/AppStore_app.sitefocus.mobileprovision     |
+| SIGH_PROFILE_PATHS        | ["/Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/AppStore_app.sitefocus.mobileprovision"] |
+| SIGH_UDID                 | e0b2dff8-0b7c-4a20-98cd-8ca5de9a34c1                                                                                    |
+| SIGH_UUID                 | e0b2dff8-0b7c-4a20-98cd-8ca5de9a34c1                                                                                    |
+| SIGH_NAME                 | app.sitefocus AppStore 1795778494                                                                                       |
+| SIGH_PROFILE_TYPE         | app-store                                                                                                               |
+| IPA_OUTPUT_PATH           | /Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/dist/SiteFocus.ipa                         |
+| XCODEBUILD_ARCHIVE        | /Users/runner/Library/Developer/Xcode/Archives/2026-11-27/SiteFocus 2026-11-27 11.21.38.xcarchive                       |
+| DSYM_OUTPUT_PATH          | /Users/runner/work/Sitefocus-App-all-versions/Sitefocus-App-all-versions/ios/dist/SiteFocus.app.dSYM.zip                |
++---------------------------+-------------------------------------------------------------------------------------------------------------------------+
+[11:23:11]: Called from Fastfile at line 127
+[11:23:11]: ```
+[11:23:11]:     125:	
+[11:23:11]:     126:	    # 7. Upload to TestFlight
+[11:23:11]:  => 127:	    upload_to_testflight(
+[11:23:11]:     128:	      api_key: api_key,
+[11:23:11]:     129:	      skip_waiting_for_build_processing: true,
+[11:23:11]: ```
+
++------------------------------------------------+
+|                fastlane summary                |
++------+---------------------------+-------------+
+| Step | Action                    | Time (in s) |
++------+---------------------------+-------------+
+| 1    | opt_out_usage             | 0           |
+| 2    | default_platform          | 0           |
+| 3    | app_store_connect_api_key | 0           |
+| 4    | create_keychain           | 0           |
+| 5    | get_certificates          | 1           |
+| 6    | get_provisioning_profile  | 2           |
+| 7    | build_app                 | 12          |
+| 💥   | upload_to_testflight      | 83          |
++------+---------------------------+-------------+
+
+[11:23:11]: fastlane finished with errors
+
+[!] Error uploading ipa file: 
+ [Application Loader Error Output]: [ContentDelivery.Uploader.8FD02C300] 
+[Application Loader Error Output]: [altool.8FD02C300] Invalid bundle. No orientations were specified in the app.sitefocus bundle. To support iPad multitasking, specify the “UIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight” orientations for the UISupportedInterfaceOrientations Info.plist key. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations. (90474) The server’s response was: ‘{
+[Application Loader Error Output]: [altool.1058F2E70] ExitFailure (31)
+[Application Loader Error Output]: The call to the altool completed with a non-zero exit status: 1. This indicates a failure.
+Error: Process completed with exit code 1.
