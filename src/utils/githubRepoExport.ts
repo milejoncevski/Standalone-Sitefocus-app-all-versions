@@ -68,7 +68,15 @@ zipStorePath=wrapper/dists
   zip.file(
     `${prefix}/gradlew`,
     `#!/bin/sh
-exec ./gradle/wrapper/gradle-wrapper.jar "$@"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -f "$DIR/gradle/wrapper/gradle-wrapper.jar" ]; then
+  exec java -jar "$DIR/gradle/wrapper/gradle-wrapper.jar" "$@"
+fi
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+fi
+echo "Error: gradle/wrapper/gradle-wrapper.jar not found and 'gradle' is not installed on PATH." >&2
+exit 1
 `
   );
 
@@ -92,6 +100,49 @@ exec ./gradle/wrapper/gradle-wrapper.jar "$@"
         android:fillColor="${bgColor}"
         android:pathData="M0,0h108v108h-108z"/>
 </vector>
+`
+  );
+
+  zip.file(
+    `${prefix}/app/src/main/res/drawable/progress_bar_custom.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <solid android:color="#E2E8F0" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape>
+                <solid android:color="${themeColor}" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>
+`
+  );
+
+  zip.file(
+    `${prefix}/app/src/main/res/xml/backup_rules.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="."/>
+</full-backup-content>
+`
+  );
+
+  zip.file(
+    `${prefix}/app/src/main/res/xml/data_extraction_rules.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="."/>
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="."/>
+    </device-transfer>
+</data-extraction-rules>
 `
   );
 }
@@ -128,6 +179,12 @@ function buildStandaloneWebEntries(prefix: string, config: AppConfig, platform: 
   entries.push({
     path: `${prefix}/src/index.css`,
     content: `@import "tailwindcss";
+`,
+  });
+
+  entries.push({
+    path: `${prefix}/src/vite-env.d.ts`,
+    content: `/// <reference types="vite/client" />
 `,
   });
 

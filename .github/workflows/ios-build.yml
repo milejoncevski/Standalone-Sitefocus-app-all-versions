@@ -76,7 +76,6 @@ jobs:
           fi
 
       - name: Build & Deploy to TestFlight
-        if: ${{ env.APP_STORE_CONNECT_KEY_ID != '' && env.APP_STORE_CONNECT_PRIVATE_KEY != '' }}
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -86,6 +85,13 @@ jobs:
           APPLE_TEAM_ID: "2W8PDVJT69"
         working-directory: ios
         run: |
+          if [ -z "$APP_STORE_CONNECT_KEY_ID" ] || [ -z "$APP_STORE_CONNECT_ISSUER_ID" ] || [ -z "$APP_STORE_CONNECT_PRIVATE_KEY" ]; then
+            echo "App Store Connect secrets not configured; skipping TestFlight upload."
+            exit 0
+          fi
+          if ! command -v fastlane &> /dev/null; then
+            brew install fastlane || gem install fastlane --no-document
+          fi
           echo "App Store Connect API credentials detected."
           echo "Starting automated Fastlane TestFlight distribution..."
           fastlane beta

@@ -221,7 +221,15 @@ zipStorePath=wrapper/dists
   zip.file(
     'gradlew',
     `#!/bin/sh
-exec ./gradle/wrapper/gradle-wrapper.jar "$@"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -f "$DIR/gradle/wrapper/gradle-wrapper.jar" ]; then
+  exec java -jar "$DIR/gradle/wrapper/gradle-wrapper.jar" "$@"
+fi
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+fi
+echo "Error: gradle/wrapper/gradle-wrapper.jar not found and 'gradle' is not installed on PATH." >&2
+exit 1
 `
   );
 
