@@ -78,6 +78,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
 
       - name: Prepare Simulator App Bundle for Testing
+        id: sim_bundle
         working-directory: ios
         run: |
           mkdir -p dist
@@ -86,9 +87,13 @@ jobs:
             echo "Found compiled app at: $APP_PATH"
             cp -R "$APP_PATH" dist/
             cd dist && zip -r SiteFocus-Simulator.zip SiteFocus.app
+            echo "sim_status=built" >> "$GITHUB_OUTPUT"
+          else
+            echo "sim_status=missing" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build & Publish to TestFlight & Apple App Store
+        id: publish
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -105,6 +110,7 @@ jobs:
         run: |
           if [ -z "$APP_STORE_CONNECT_KEY_ID" ] || [ -z "$APP_STORE_CONNECT_ISSUER_ID" ] || [ -z "$APP_STORE_CONNECT_PRIVATE_KEY" ]; then
             echo "App Store Connect secrets not configured; skipping TestFlight / App Store upload."
+            echo "publish_status=skipped_missing_secrets" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -115,9 +121,11 @@ jobs:
           if [ "$PUBLISH_TARGET" = "testflight_only" ]; then
             echo "Running Fastlane TestFlight deployment (lane :beta)..."
             fastlane beta
+            echo "publish_status=uploaded_testflight_only" >> "$GITHUB_OUTPUT"
           else
             echo "Running Fastlane TestFlight + Official App Store deployment (lane :release)..."
             fastlane release
+            echo "publish_status=uploaded_testflight_and_appstore" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Upload Build Artifacts & Distribution Keys
@@ -132,3 +140,15 @@ jobs:
             ios/*.p12
             ios/fastlane/*.p12
           if-no-files-found: ignore
+
+      - name: Write Build Summary
+        if: always()
+        run: |
+          {
+            echo '### Standalone iOS Build Summary'
+            echo '| Check | Status |'
+            echo '| --- | --- |'
+            echo '| Simulator Bundle (`SiteFocus-Simulator.zip`) | ${{ steps.sim_bundle.outputs.sim_status || steps.sim_bundle.outcome }} |'
+            echo '| TestFlight / App Store Step | ${{ steps.publish.outputs.publish_status || steps.publish.outcome }} |'
+            echo '| Artifact Name | `sitefocus-standalone-ios-build` |'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -399,6 +399,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
 
       - name: Prepare Simulator App Bundle for Testing
+        id: sim_bundle
         working-directory: ios
         run: |
           mkdir -p dist
@@ -407,9 +408,13 @@ jobs:
             echo "Found compiled app at: $APP_PATH"
             cp -R "$APP_PATH" dist/
             cd dist && zip -r ${safeAppName}-Simulator.zip ${safeAppName}.app
+            echo "sim_status=built" >> "\$GITHUB_OUTPUT"
+          else
+            echo "sim_status=missing" >> "\$GITHUB_OUTPUT"
           fi
 
       - name: Build & Publish to TestFlight & Apple App Store
+        id: publish
         env:
           APP_STORE_CONNECT_KEY_ID: \${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: \${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -426,6 +431,7 @@ jobs:
         run: |
           if [ -z "$APP_STORE_CONNECT_KEY_ID" ] || [ -z "$APP_STORE_CONNECT_ISSUER_ID" ] || [ -z "$APP_STORE_CONNECT_PRIVATE_KEY" ]; then
             echo "App Store Connect secrets not configured; skipping TestFlight / App Store upload."
+            echo "publish_status=skipped_missing_secrets" >> "\$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -436,9 +442,11 @@ jobs:
           if [ "$PUBLISH_TARGET" = "testflight_only" ]; then
             echo "Running Fastlane TestFlight deployment (lane :beta)..."
             fastlane beta
+            echo "publish_status=uploaded_testflight_only" >> "\$GITHUB_OUTPUT"
           else
             echo "Running Fastlane TestFlight + Official App Store deployment (lane :release)..."
             fastlane release
+            echo "publish_status=uploaded_testflight_and_appstore" >> "\$GITHUB_OUTPUT"
           fi
 
       - name: Upload Build Artifacts & Distribution Keys
@@ -453,6 +461,18 @@ jobs:
             ios/*.p12
             ios/fastlane/*.p12
           if-no-files-found: ignore
+
+      - name: Write Build Summary
+        if: always()
+        run: |
+          {
+            echo '### Standalone iOS Build Summary'
+            echo '| Check | Status |'
+            echo '| --- | --- |'
+            echo '| Simulator Bundle (\`${safeAppName}-Simulator.zip\`) | \${{ steps.sim_bundle.outputs.sim_status || steps.sim_bundle.outcome }} |'
+            echo '| TestFlight / App Store Step | \${{ steps.publish.outputs.publish_status || steps.publish.outcome }} |'
+            echo '| Artifact Name | \`sitefocus-standalone-ios-build\` |'
+          } >> "\$GITHUB_STEP_SUMMARY"
 `,
   });
 
@@ -469,6 +489,7 @@ on:
 
 jobs:
   build:
+    name: Build Standalone Android APK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -488,12 +509,25 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Build Debug APK
+        id: apk_build
         working-directory: android
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: sitefocus-standalone-android-apk
           path: android/app/build/outputs/apk/debug/*.apk
+      - name: Write Build Summary
+        if: always()
+        run: |
+          APK_COUNT=$(find android/app/build/outputs/apk/debug -name "*.apk" 2>/dev/null | wc -l | tr -d ' ')
+          {
+            echo '### Standalone Android APK Build Summary'
+            echo '| Check | Status |'
+            echo '| --- | --- |'
+            echo '| Gradle Debug Build | \${{ steps.apk_build.outcome }} |'
+            echo "| APK Files Produced | \$APK_COUNT |"
+            echo '| Artifact Name | \`sitefocus-standalone-android-apk\` |'
+          } >> "\$GITHUB_STEP_SUMMARY"
 `,
   });
 
@@ -511,6 +545,7 @@ on:
 
 jobs:
   build:
+    name: Build Standalone Web (\${{ matrix.app }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -520,11 +555,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install & Build
+      - name: Install, Type-Check & Build
+        id: web_build
         working-directory: \${{ matrix.app }}
         run: |
           npm install
+          npx tsc --noEmit
           npm run build
+      - name: Upload Built Web Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitefocus-standalone-\${{ matrix.app }}
+          path: \${{ matrix.app }}/dist/
+      - name: Write Build Summary
+        if: always()
+        run: |
+          {
+            echo '### Standalone Web Build Summary (\${{ matrix.app }})'
+            echo '| Check | Status |'
+            echo '| --- | --- |'
+            echo '| Type-Check & Vite Build | \${{ steps.web_build.outcome }} |'
+            echo '| Artifact Name | \`sitefocus-standalone-\${{ matrix.app }}\` |'
+          } >> "\$GITHUB_STEP_SUMMARY"
 `,
   });
 

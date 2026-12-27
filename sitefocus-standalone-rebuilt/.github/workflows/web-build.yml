@@ -10,6 +10,7 @@ on:
 
 jobs:
   build:
+    name: Build Standalone Web (${{ matrix.app }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -19,8 +20,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install & Build
+      - name: Install, Type-Check & Build
+        id: web_build
         working-directory: ${{ matrix.app }}
         run: |
           npm install
+          npx tsc --noEmit
           npm run build
+      - name: Upload Built Web Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitefocus-standalone-${{ matrix.app }}
+          path: ${{ matrix.app }}/dist/
+      - name: Write Build Summary
+        if: always()
+        run: |
+          {
+            echo '### Standalone Web Build Summary (${{ matrix.app }})'
+            echo '| Check | Status |'
+            echo '| --- | --- |'
+            echo '| Type-Check & Vite Build | ${{ steps.web_build.outcome }} |'
+            echo '| Artifact Name | `sitefocus-standalone-${{ matrix.app }}` |'
+          } >> "$GITHUB_STEP_SUMMARY"
