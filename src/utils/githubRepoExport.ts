@@ -347,14 +347,15 @@ on:
         default: false
         type: boolean
       runner_label:
-        description: 'macOS / Xcode Runner Pool (use xcode-27 for iOS 27 SDK)'
+        description: 'macOS / Xcode Runner Pool (default macos-26-intel bypasses arm64 queue)'
         required: false
-        default: 'macos-26'
+        default: 'macos-26-intel'
         type: choice
         options:
+          - macos-26-intel
+          - macos-15-intel
           - macos-26
           - xcode-27
-          - macos-26-intel
           - macos-latest
 
 concurrency:
@@ -364,8 +365,8 @@ concurrency:
 jobs:
   build:
     name: Build & Publish Standalone iOS (TestFlight + App Store)
-    runs-on: \${{ inputs.runner_label || 'macos-26' }}
-    timeout-minutes: 30
+    runs-on: \${{ inputs.runner_label || 'macos-26-intel' }}
+    timeout-minutes: 45
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
