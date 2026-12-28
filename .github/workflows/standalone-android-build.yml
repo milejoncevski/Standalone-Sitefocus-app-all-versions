@@ -1,0 +1,50 @@
+name: Build Standalone Android APK
+
+on:
+  push:
+    paths:
+      - 'sitefocus-standalone-rebuilt/android/**'
+      - '.github/workflows/standalone-android-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Standalone Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Setup Android SDK
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build Debug APK
+        id: apk_build
+        working-directory: sitefocus-standalone-rebuilt/android
+        run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitefocus-standalone-android-apk
+          path: sitefocus-standalone-rebuilt/android/app/build/outputs/apk/debug/*.apk
+      - name: Write Build Summary
+        if: always()
+        run: |
+          APK_COUNT=$(find sitefocus-standalone-rebuilt/android/app/build/outputs/apk/debug -name "*.apk" 2>/dev/null | wc -l | tr -d ' ')
+          {
+            echo '### Standalone Android APK Build Summary'
+            echo '| Check | Status |'
+            echo '| --- | --- |'
+            echo '| Gradle Debug Build | ${{ steps.apk_build.outcome }} |'
+            echo "| APK Files Produced | $APK_COUNT |"
+            echo '| Artifact Name | `sitefocus-standalone-android-apk` |'
+          } >> "$GITHUB_STEP_SUMMARY"
