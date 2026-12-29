@@ -152,9 +152,10 @@ object SiteFocusApiClient {
 
     suspend fun login(email: String, password: String): String? = loginWithResult(email, password).first
 
-    suspend fun signup(name: String, email: String, password: String): Pair<String?, String?> {
+    suspend fun signup(name: String, email: String, password: String, organizationId: Int? = null): Pair<String?, String?> {
         return try {
             val body = JSONObject().put("name", name).put("email", email).put("password", password)
+            if (organizationId != null && organizationId > 0) body.put("organization_id", organizationId)
             val raw = request(SiteFocusEndpoints.SIGNUP, method = "POST", jsonBody = body)
             val json = JSONObject(raw)
             val token = json.safeString("authToken", "accessToken", "token").ifBlank { null }
@@ -164,11 +165,31 @@ object SiteFocusApiClient {
         }
     }
 
+    suspend fun fetchPublicOrganizations(): List<Pair<Int, String>> = runCatching {
+        val arr = unwrapJsonArray(request(SiteFocusEndpoints.PUBLIC_ORGS)) ?: JSONArray()
+        buildList {
+            for (i in 0 until arr.length()) {
+                val obj = arr.optJSONObject(i) ?: continue
+                val id = obj.safeInt("id", default = 0)
+                val name = obj.safeString("name", "organization_name")
+                if (id > 0 && name.isNotBlank()) add(id to name)
+            }
+        }
+    }.getOrDefault(emptyList())
+
     suspend fun resetPassword(email: String): Pair<Boolean, String?> = try {
         request(SiteFocusEndpoints.FORGOT_PASSWORD, method = "POST", jsonBody = JSONObject().put("email", email))
         true to null
     } catch (e: Exception) {
         false to (e.message ?: "Reset password request failed.")
+    }
+
+    suspend fun confirmResetPassword(resetToken: String, newPassword: String): Pair<Boolean, String?> = try {
+        val body = JSONObject().put("token", resetToken.trim()).put("password", newPassword)
+        request(SiteFocusEndpoints.RESET_PASSWORD, method = "POST", jsonBody = body)
+        true to null
+    } catch (e: Exception) {
+        false to (e.message ?: "Password reset failed.")
     }
 
     suspend fun ping(token: String) = runCatching {
@@ -407,6 +428,20 @@ object SiteFocusApiClient {
         "first_name,last_name,email,phone,organization,title,badge_mac\n" to (e.message ?: "Failed to load CSV template.")
     }
 
+    suspend fun validateBulkUploadWorkersWithResult(
+        projectId: Int,
+        rows: JSONArray,
+        token: String
+    ): Pair<String?, String?> = try {
+        val body = JSONObject()
+            .put("rows", rows)
+            .put("dry_run", true)
+        val raw = request(SiteFocusEndpoints.bulkUploadWorkers(projectId), method = "POST", token = token, jsonBody = body)
+        (raw.ifBlank { "Validation passed." }) to null
+    } catch (e: Exception) {
+        null to (e.message ?: "Bulk CSV validation failed.")
+    }
+
     suspend fun bulkUploadWorkersWithResult(
         projectId: Int,
         rows: JSONArray,
@@ -427,7 +462,7 @@ object SiteFocusApiClient {
 
     suspend fun createBadgeWithResult(projectId: Int, mac: String, token: String): Pair<Boolean, String?> = try {
         val cleanMac = mac.trim().uppercase()
-        val body = JSONObject().put("mac", cleanMac).put("mac_address", cleanMac)
+        val body = JSONObject().put("mac", cleanMac).put("badge_mac", cleanMac).put("mac_address", cleanMac)
         request(SiteFocusEndpoints.createBadge(projectId), method = "POST", token = token, jsonBody = body)
         true to null
     } catch (e: Exception) {
@@ -547,6 +582,32 @@ object SiteFocusApiClient {
         true to null
     } catch (e: Exception) {
         false to (e.message ?: "Failed to remove organization.")
+    }
+
+    suspend fun updateGlobalOrganizationWithResult(
+        orgId: Int,
+        name: String,
+        division: String,
+        role: String,
+        token: String
+    ): Pair<Boolean, String?> = try {
+        val cleanDiv = division.ifBlank { "General" }
+        val cleanRole = role.trim().ifBlank { "Contractor" }
+        val body = JSONObject()
+            .put("name", name.trim())
+            .put("comapny_division", cleanDiv)
+            .put("organization_role", cleanRole)
+        request(SiteFocusEndpoints.globalOrgById(orgId), method = "PATCH", token = token, jsonBody = body)
+        true to null
+    } catch (e: Exception) {
+        false to (e.message ?: "Failed to update global organization.")
+    }
+
+    suspend fun deleteGlobalOrganizationWithResult(orgId: Int, token: String): Pair<Boolean, String?> = try {
+        request(SiteFocusEndpoints.globalOrgById(orgId), method = "DELETE", token = token)
+        true to null
+    } catch (e: Exception) {
+        false to (e.message ?: "Failed to delete global organization.")
     }
 
     suspend fun fetchMonitors(projectId: Int, token: String): JSONArray? = runCatching {

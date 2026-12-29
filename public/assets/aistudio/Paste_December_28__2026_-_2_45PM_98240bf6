@@ -1,0 +1,494 @@
+Run if [ -z "$APP_STORE_CONNECT_KEY_ID" ] || [ -z "$APP_STORE_CONNECT_ISSUER_ID" ] || [ -z "$APP_STORE_CONNECT_PRIVATE_KEY" ]; then
+Running Fastlane TestFlight + Official App Store deployment (lane :release)...
+[12:47:26]: Get started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile
+[12:47:26]: fastlane 2.243.0 (Ruby 3.4.10, gem)
+[12:47:28]: Sending anonymous analytics information
+[12:47:28]: Learn more at https://docs.fastlane.tools/#metrics
+[12:47:28]: No personal or sensitive data is sent.
+[12:47:28]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
+[12:47:28]: ---------------------------
+[12:47:28]: --- Step: opt_out_usage ---
+[12:47:28]: ---------------------------
+[12:47:28]: Disabled upload of used actions
+[12:47:28]: ------------------------------
+[12:47:28]: --- Step: default_platform ---
+[12:47:28]: ------------------------------
+[12:47:28]: Driving the lane 'ios release' 🚀
+[12:47:28]: ---------------------------------------
+[12:47:28]: --- Step: app_store_connect_api_key ---
+[12:47:28]: ---------------------------------------
+[12:47:28]: -------------------------------------------------
+[12:47:28]: --- Step: Switch to ios build_signed_ipa lane ---
+[12:47:28]: -------------------------------------------------
+[12:47:28]: Cruising over to lane 'ios build_signed_ipa' 🚖
+[12:47:28]: -----------------------------
+[12:47:28]: --- Step: create_keychain ---
+[12:47:28]: -----------------------------
+[12:47:28]: Found keychain '/Users/runner/Library/Keychains/ci_keychain-db' in list-keychains, adding to search list skipped
+1 certificate imported.
+[12:47:28]: Reusing existing Distribution Certificate from secret (skipping certificate creation)...
+[12:47:28]: --------------------------------
+[12:47:28]: --- Step: import_certificate ---
+[12:47:28]: --------------------------------
+[12:47:28]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
+[12:47:28]: Valid codesigning identities in CI keychain:
+0 valid identities found
+[12:47:29]: Secret .p12 did NOT match any active Apple Distribution certificate (found 0 valid local Distribution identity/identities; active portal cert IDs: 57QJBJ43BN, ZFB9F7VWK6).
+[12:47:29]: Fewer than 3 Distribution certificates exist on Apple Developer Portal; falling back to creating a fresh certificate...
+[12:47:29]: Retrieving signing certificate from Apple Developer Portal...
+[12:47:29]: ------------------------------
+[12:47:29]: --- Step: get_certificates ---
+[12:47:29]: ------------------------------
+
++--------------------------------------------------------------------------+
+|                         Summary for cert 2.243.0                         |
++-------------------------+------------------------------------------------+
+| api_key                 | API_KEY_REDACTED                               |
+| keychain_path           | /Users/runner/Library/Keychains/ci_keychain-db |
+| keychain_password       | KEYCHAIN_PASSWORD_REDACTED                     |
+| development             | false                                          |
+| force                   | false                                          |
+| generate_apple_certs    | true                                           |
+| team_id                 | 2W8PDVJT69                                     |
+| skip_set_partition_list | false                                          |
+| platform                | ios                                            |
++-------------------------+------------------------------------------------+
+
+[12:47:29]: Creating authorization token for App Store Connect API
+[12:47:30]: There are no local code signing identities found.
+You can run `security find-identity -v -p codesigning /Users/runner/Library/Keychains/ci_keychain-db` to get this output.
+This Stack Overflow thread has more information: https://stackoverflow.com/q/35390072/774.
+(Check in Keychain Access for an expired WWDR certificate: https://stackoverflow.com/a/35409835/774 has more info.)
+[12:47:30]: Certificate 57QJBJ43BN (VA Drafting and Design, Inc) can't be found on your local computer
+[12:47:30]: There are no local code signing identities found.
+You can run `security find-identity -v -p codesigning /Users/runner/Library/Keychains/ci_keychain-db` to get this output.
+This Stack Overflow thread has more information: https://stackoverflow.com/q/35390072/774.
+(Check in Keychain Access for an expired WWDR certificate: https://stackoverflow.com/a/35409835/774 has more info.)
+[12:47:30]: Certificate ZFB9F7VWK6 (VA Drafting and Design, Inc) can't be found on your local computer
+[12:47:30]: Couldn't find an existing certificate... creating a new one
+[12:47:31]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
+[12:47:31]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
+[12:47:32]: Successfully generated 8RLC6A7TP5 which was imported to the local machine.
+[12:47:32]: Verifying the certificate is properly installed locally...
+[12:47:32]: Successfully installed certificate 8RLC6A7TP5
+[12:47:32]: Use signing certificate '8RLC6A7TP5' from now on!
+...3309 bytes written to /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/fastlane/dist/SiteFocus_Distribution.p12
+[12:47:32]: Exported Distribution .p12 to /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/fastlane/dist/SiteFocus_Distribution.p12 for IOS_DIST_SIGNING_KEY_P12_BASE64 reuse.
+[12:47:32]: --------------------------------------
+[12:47:32]: --- Step: get_provisioning_profile ---
+[12:47:32]: --------------------------------------
+
++--------------------------------------------------------+
+|                Summary for sigh 2.243.0                |
++-------------------------------------+------------------+
+| api_key                             | API_KEY_REDACTED |
+| app_identifier                      | app.sitefocus    |
+| cert_id                             | 8RLC6A7TP5       |
+| adhoc                               | false            |
+| developer_id                        | false            |
+| development                         | false            |
+| skip_install                        | false            |
+| force                               | false            |
+| include_mac_in_profiles             | false            |
+| offline_profile                     | false            |
+| team_id                             | 2W8PDVJT69       |
+| ignore_profiles_with_different_name | false            |
+| skip_fetch_profiles                 | false            |
+| include_all_certificates            | false            |
+| skip_certificate_verification       | false            |
+| platform                            | ios              |
+| readonly                            | false            |
+| fail_on_name_taken                  | false            |
++-------------------------------------+------------------+
+
+[12:47:32]: Creating authorization token for App Store Connect API
+[12:47:32]: Fetching profiles...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795182114' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795518882' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795518709' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795007083' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1796044255' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795520385' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795519069' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795005890' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795778494' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1798193069' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795092678' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile 'app.sitefocus AppStore 1795979587' is not valid, skipping this one...
+[12:47:33]: Provisioning Profile cert_id : '57QJBJ43BN' does not match given cert_id : '8RLC6A7TP5', skipping this one...
+[12:47:33]: Provisioning Profile cert_id : 'ZFB9F7VWK6' does not match given cert_id : '8RLC6A7TP5', skipping this one...
+[12:47:33]: Verifying certificates...
+[12:47:33]: No existing profiles found, that match the certificates you have installed locally! Creating a new provisioning profile for you
+[12:47:33]: The name 'app.sitefocus AppStore' is already taken, using another one.
+[12:47:33]: Creating new provisioning profile for 'app.sitefocus' with name 'app.sitefocus AppStore 1798462053' for 'ios' platform
+[12:47:34]: Downloading provisioning profile...
+[12:47:34]: Successfully downloaded provisioning profile...
+[12:47:34]: Installing provisioning profile...
+/Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/AppStore_app.sitefocus.mobileprovision
+[12:47:34]: Setting Provisioning Profile type to 'app-store'
+[12:47:35]: --------------------------------------------
+[12:47:35]: --- Step: latest_testflight_build_number ---
+[12:47:35]: --------------------------------------------
+[12:47:35]: Creating authorization token for App Store Connect API
+[12:47:35]: Fetching the latest build number for version 1.0
+[12:47:35]: Latest upload for version 1.0 on ios platform is build: 3
+[12:47:36]: Targeting Apple Developer Team ID: 2W8PDVJT69 (Version 1.0, Build 4)
+[12:47:36]: Using signing identity: Apple Distribution: VA Drafting and Design, Inc (2W8PDVJT69)
+[12:47:36]: Using provisioning profile: app.sitefocus AppStore 1798462053 (efd7d40b-91e7-405d-adde-7638083f389b)
+[12:47:36]: ------------------------------------------
+[12:47:36]: --- Step: update_code_signing_settings ---
+[12:47:36]: ------------------------------------------
+
++--------------------------------------------------------------------------------------+
+|                          Summary for code signing settings                           |
++-----------------------+--------------------------------------------------------------+
+| use_automatic_signing | false                                                        |
+| path                  | SiteFocus.xcodeproj                                          |
+| targets               | ["SiteFocus"]                                                |
+| team_id               | 2W8PDVJT69                                                   |
+| bundle_identifier     | app.sitefocus                                                |
+| code_sign_identity    | Apple Distribution: VA Drafting and Design, Inc (2W8PDVJT69) |
+| profile_name          | app.sitefocus AppStore 1798462053                            |
+| profile_uuid          | efd7d40b-91e7-405d-adde-7638083f389b                         |
++-----------------------+--------------------------------------------------------------+
+
+[12:47:36]: Updating the Automatic Codesigning flag to disabled for the given project '/Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/SiteFocus.xcodeproj/project.pbxproj'
+[12:47:36]: Set Team id to: 2W8PDVJT69 for target: SiteFocus for build configuration: Debug
+[12:47:36]: Set Code Sign identity to: Apple Distribution: VA Drafting and Design, Inc (2W8PDVJT69) for target: SiteFocus for build configuration: Debug
+[12:47:36]: Set Provisioning Profile name to: app.sitefocus AppStore 1798462053 for target: SiteFocus for build configuration: Debug
+[12:47:36]: Set Provisioning Profile UUID to: efd7d40b-91e7-405d-adde-7638083f389b for target: SiteFocus for build configuration: Debug
+[12:47:36]: Set Bundle identifier to: app.sitefocus for target: SiteFocus for build configuration: Debug
+[12:47:36]: Set Team id to: 2W8PDVJT69 for target: SiteFocus for build configuration: Release
+[12:47:36]: Set Code Sign identity to: Apple Distribution: VA Drafting and Design, Inc (2W8PDVJT69) for target: SiteFocus for build configuration: Release
+[12:47:36]: Set Provisioning Profile name to: app.sitefocus AppStore 1798462053 for target: SiteFocus for build configuration: Release
+[12:47:36]: Set Provisioning Profile UUID to: efd7d40b-91e7-405d-adde-7638083f389b for target: SiteFocus for build configuration: Release
+[12:47:36]: Set Bundle identifier to: app.sitefocus for target: SiteFocus for build configuration: Release
+[12:47:36]: Successfully updated project settings to use Code Sign Style = 'Manual'
+[12:47:36]: Modified Targets:
+[12:47:36]: 	 * SiteFocus
+[12:47:36]: Modified Build Configurations:
+[12:47:36]: 	 * Debug
+[12:47:36]: 	 * Release
+[12:47:36]: -----------------------
+[12:47:36]: --- Step: build_app ---
+[12:47:36]: -----------------------
+[12:47:36]: Resolving Swift Package Manager dependencies...
+[12:47:36]: $ xcodebuild -resolvePackageDependencies -scheme SiteFocus -project SiteFocus.xcodeproj
+[12:47:38]: ▸ Command line invocation:
+[12:47:38]: ▸     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme SiteFocus -project SiteFocus.xcodeproj
+[12:47:40]: ▸ 2026-12-28 12:47:40.335 xcodebuild[20761:56185] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+[12:47:40]: ▸ resolved source packages: 
+[12:47:40]: $ xcodebuild -showBuildSettings -scheme SiteFocus -project SiteFocus.xcodeproj 2>&1
+[12:47:43]: Detected provisioning profile mapping: {"app.sitefocus": "app.sitefocus AppStore 1798462053"}
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                                                                                                                        Summary for gym 2.243.0                                                                                                                                                                        |
++---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| project                                           | SiteFocus.xcodeproj                                                                                                                                                                                                                                                                                               |
+| scheme                                            | SiteFocus                                                                                                                                                                                                                                                                                                         |
+| export_method                                     | app-store-connect                                                                                                                                                                                                                                                                                                 |
+| export_options.method                             | app-store-connect                                                                                                                                                                                                                                                                                                 |
+| export_options.signingStyle                       | manual                                                                                                                                                                                                                                                                                                            |
+| export_options.provisioningProfiles.app.sitefocus | app.sitefocus AppStore 1798462053                                                                                                                                                                                                                                                                                 |
+| export_options.teamID                             | 2W8PDVJT69                                                                                                                                                                                                                                                                                                        |
+| output_directory                                  | dist                                                                                                                                                                                                                                                                                                              |
+| output_name                                       | SiteFocus                                                                                                                                                                                                                                                                                                         |
+| clean                                             | true                                                                                                                                                                                                                                                                                                              |
+| xcargs                                            | CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=Apple\ Distribution:\ VA\ Drafting\ and\ Design,\ Inc\ \(2W8PDVJT69\) PROVISIONING_PROFILE_SPECIFIER=app.sitefocus\ AppStore\ 1798462053 MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=4 DEVELOPMENT_TEAM=2W8PDVJT69 |
+| silent                                            | false                                                                                                                                                                                                                                                                                                             |
+| skip_package_ipa                                  | false                                                                                                                                                                                                                                                                                                             |
+| skip_package_pkg                                  | false                                                                                                                                                                                                                                                                                                             |
+| build_path                                        | /Users/runner/Library/Developer/Xcode/Archives/2026-12-28                                                                                                                                                                                                                                                         |
+| result_bundle                                     | false                                                                                                                                                                                                                                                                                                             |
+| buildlog_path                                     | ~/Library/Logs/gym                                                                                                                                                                                                                                                                                                |
+| destination                                       | generic/platform=iOS                                                                                                                                                                                                                                                                                              |
+| xcodebuild_formatter                              | xcbeautify                                                                                                                                                                                                                                                                                                        |
+| build_timing_summary                              | false                                                                                                                                                                                                                                                                                                             |
+| skip_profile_detection                            | false                                                                                                                                                                                                                                                                                                             |
+| xcodebuild_command                                | xcodebuild                                                                                                                                                                                                                                                                                                        |
+| skip_package_dependencies_resolution              | false                                                                                                                                                                                                                                                                                                             |
+| disallow_xcodebuild_settings_lookup               | false                                                                                                                                                                                                                                                                                                             |
+| disable_package_automatic_updates                 | false                                                                                                                                                                                                                                                                                                             |
+| skip_package_repository_fetches                   | false                                                                                                                                                                                                                                                                                                             |
+| use_system_scm                                    | false                                                                                                                                                                                                                                                                                                             |
+| generate_appstore_info                            | false                                                                                                                                                                                                                                                                                                             |
+| xcode_path                                        | /Applications/Xcode_26.6.0.app                                                                                                                                                                                                                                                                                    |
++---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[12:47:43]: $ set -o pipefail && xcodebuild -scheme SiteFocus -project SiteFocus.xcodeproj -destination generic/platform\=iOS -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-12-28/SiteFocus\ 2026-12-28\ 12.47.43.xcarchive CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=Apple\ Distribution:\ VA\ Drafting\ and\ Design,\ Inc\ \(2W8PDVJT69\) PROVISIONING_PROFILE_SPECIFIER=app.sitefocus\ AppStore\ 1798462053 MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=4 DEVELOPMENT_TEAM=2W8PDVJT69 clean archive | tee /Users/runner/Library/Logs/gym/SiteFocus-SiteFocus.log | xcbeautify
+[12:47:43]: ▸ ----- xcbeautify -----
+[12:47:43]: ▸ Version: 3.2.1
+[12:47:43]: ▸ ----------------------
+[12:47:45]: ▸ 2026-12-28 12:47:45.433 xcodebuild[20882:56450] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+[12:47:45]: ▸ note: Using codesigning identity override: Apple Distribution: VA Drafting and Design, Inc (2W8PDVJT69)
+[12:47:46]: ▸ Clean Succeeded
+[12:47:46]: ▸ note: Using codesigning identity override: Apple Distribution: VA Drafting and Design, Inc (2W8PDVJT69)
+[12:47:47]: ▸ note: Building targets in dependency order
+[12:47:47]: ▸ note: Target dependency graph (1 target)
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.DependencyStaticMetadataFileList
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.hmap
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.DependencyMetadataFileList
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-project-headers.hmap
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-own-target-headers.hmap
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-generated-files.hmap
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-all-target-headers.hmap
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-all-non-framework-target-headers.hmap
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus_const_extract_protocols.json
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.SwiftFileList
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.SwiftConstValuesFileList
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus.LinkFileList
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File SiteFocus-OutputFileMap.json
+[12:47:51]: ▸ [SiteFocus] Write Auxiliary File Entitlements.plist
+[12:47:51]: ▸ [SiteFocus] Generate Asset Symbols Assets.xcassets
+[12:47:51]: ▸ [SiteFocus] Compiling LaunchScreen.storyboard
+[12:47:51]: ▸ note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/SiteFocus-cxuxokmpayfqwuabqjapzvdkscql/Build/Intermediates.noindex/ArchiveIntermediates/SiteFocus/InstallationBuildProductsLocation/Applications/SiteFocus.app/AppIcon60x60@2x.png (in target 'SiteFocus' from project 'SiteFocus')
+[12:47:51]: ▸ note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/SiteFocus-cxuxokmpayfqwuabqjapzvdkscql/Build/Intermediates.noindex/ArchiveIntermediates/SiteFocus/InstallationBuildProductsLocation/Applications/SiteFocus.app/Assets.car (in target 'SiteFocus' from project 'SiteFocus')
+[12:47:51]: ▸ note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/SiteFocus-cxuxokmpayfqwuabqjapzvdkscql/Build/Intermediates.noindex/ArchiveIntermediates/SiteFocus/InstallationBuildProductsLocation/Applications/SiteFocus.app/AppIcon76x76@2x~ipad.png (in target 'SiteFocus' from project 'SiteFocus')
+[12:47:51]: ▸ [SiteFocus] Processing Info.plist
+[12:48:27]: ▸ [SiteFocus] Copy arm64-apple-ios.swiftmodule -> SiteFocus.swiftmodule
+[12:48:27]: ▸ [SiteFocus] Copy arm64-apple-ios.abi.json -> SiteFocus.abi.json
+[12:48:27]: ▸ [SiteFocus] Copy arm64-apple-ios.swiftdoc -> SiteFocus.swiftdoc
+[12:48:27]: ▸ [SiteFocus] Linking SiteFocus
+[12:48:28]: ▸ [SiteFocus] Extract App Intents Metadata
+[12:48:28]: ▸ [SiteFocus] Generating SiteFocus.app.dSYM
+[12:48:28]: ▸ Signing SiteFocus.app (in target 'SiteFocus' from project 'SiteFocus')
+[12:48:28]: ▸ [SiteFocus] RegisterExecutionPolicyException SiteFocus.app
+[12:48:28]: ▸ [SiteFocus] Validate SiteFocus.app
+[12:48:28]: ▸ [SiteFocus] Touching SiteFocus.app
+[12:48:28]: ▸ Archive Succeeded
+[12:48:28]: Generated plist file with the following values:
+[12:48:28]: ▸ -----------------------------------------
+[12:48:28]: ▸ {
+[12:48:28]: ▸   "method": "app-store-connect",
+[12:48:28]: ▸   "signingStyle": "manual",
+[12:48:28]: ▸   "provisioningProfiles": {
+[12:48:28]: ▸     "app.sitefocus": "app.sitefocus AppStore 1798462053"
+[12:48:28]: ▸   },
+[12:48:28]: ▸   "teamID": "2W8PDVJT69"
+[12:48:28]: ▸ }
+[12:48:28]: ▸ -----------------------------------------
+[12:48:28]: $ /usr/bin/xcrun /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/gym/lib/assets/wrap_xcodebuild/xcbuild-safe.sh -exportArchive -exportOptionsPlist /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/gym_config20261228-20388-w4zsbd.plist -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-12-28/SiteFocus\ 2026-12-28\ 12.47.43.xcarchive -exportPath /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/gym_output20261228-20388-n11366 CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=Apple\ Distribution:\ VA\ Drafting\ and\ Design,\ Inc\ \(2W8PDVJT69\) PROVISIONING_PROFILE_SPECIFIER=app.sitefocus\ AppStore\ 1798462053 MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION=4 DEVELOPMENT_TEAM=2W8PDVJT69 
+[12:48:32]: Compressing 1 dSYM(s)
+[12:48:32]: $ cd /Users/runner/Library/Developer/Xcode/Archives/2026-12-28/SiteFocus\ 2026-12-28\ 12.47.43.xcarchive/dSYMs && zip -r /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/dist/SiteFocus.app.dSYM.zip *.dSYM
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/ (stored 0%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/ (stored 0%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/ (stored 0%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/Relocations/ (stored 0%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/Relocations/aarch64/SiteFocus.yml (deflated 93%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/Resources/DWARF/SiteFocus (deflated 78%)
+[12:48:32]: ▸   adding: SiteFocus.app.dSYM/Contents/Info.plist (deflated 52%)
+
+[12:48:32]: Successfully exported and compressed dSYM file:
+[12:48:32]: /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/dist/SiteFocus.app.dSYM.zip
+[12:48:32]: Successfully exported and signed the ipa file:
+[12:48:32]: /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/dist/SiteFocus.ipa
+[12:48:32]: Cruising back to lane 'ios release' 🚘
+[12:48:32]: ----------------------------------
+[12:48:32]: --- Step: upload_to_testflight ---
+[12:48:32]: ----------------------------------
+[12:48:32]: Creating authorization token for App Store Connect API
+[12:48:33]: Ready to upload new build to TestFlight (App: 6831529054)...
+[12:48:33]: Going to upload updated app to App Store Connect
+[12:48:33]: This might take a few minutes. Please don't interrupt the script.
+[12:51:09]: --------------------------------------------------------------------
+[12:51:09]: Successfully uploaded package to App Store Connect. It might take a few minutes until it's visible online.
+[12:51:09]: --------------------------------------------------------------------
+[12:51:09]: Successfully uploaded the new binary to App Store Connect
+[12:51:09]: Waiting for processing on... app_id: 6831529054, app_version: 1.0, build_version: 4, platform: IOS
+[12:51:10]: Read more information on why this build isn't showing up yet - https://github.com/fastlane/fastlane/issues/14997
+[12:51:10]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:51:40]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:52:11]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:52:41]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:53:12]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:53:43]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:54:13]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:54:43]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[12:55:15]: Successfully finished processing the build 1.0 - 4 for IOS
+[12:55:15]: Using App Store Connect's default for notifying external testers (which is true) - set `notify_external_testers` for full control
+[12:55:15]: Distributing new build to testers: 1.0 - 4
+[12:55:15]: Successfully distributed build to Internal testers 🚀
+[12:55:15]: ---------------------------------
+[12:55:15]: --- Step: upload_to_app_store ---
+[12:55:15]: ---------------------------------
+[12:55:15]: Creating authorization token for App Store Connect API
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                                            deliver 2.243.0 Summary                                                                                            |
++----------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+| api_key                                                  | API_KEY_REDACTED                                                                                                                                   |
+| app_identifier                                           | app.sitefocus                                                                                                                                      |
+| app_version                                              | 1.0                                                                                                                                                |
+| build_number                                             | 4                                                                                                                                                  |
+| skip_binary_upload                                       | true                                                                                                                                               |
+| skip_screenshots                                         | true                                                                                                                                               |
+| skip_metadata                                            | true                                                                                                                                               |
+| force                                                    | true                                                                                                                                               |
+| precheck_include_in_app_purchases                        | false                                                                                                                                              |
+| submit_for_review                                        | true                                                                                                                                               |
+| automatic_release                                        | false                                                                                                                                              |
+| submission_information.add_id_info_uses_idfa             | false                                                                                                                                              |
+| submission_information.export_compliance_uses_encryption | false                                                                                                                                              |
+| ipa                                                      | /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/dist/SiteFocus.ipa |
+| screenshots_path                                         | ./fastlane/screenshots                                                                                                                             |
+| metadata_path                                            | ./fastlane/metadata                                                                                                                                |
+| platform                                                 | ios                                                                                                                                                |
+| edit_live                                                | false                                                                                                                                              |
+| use_live_version                                         | false                                                                                                                                              |
+| overwrite_creative_assets                                | false                                                                                                                                              |
+| preview_frame_time_code                                  | 00:00:05:00                                                                                                                                        |
+| overwrite_preview_videos                                 | false                                                                                                                                              |
+| skip_app_version_update                                  | false                                                                                                                                              |
+| overwrite_screenshots                                    | false                                                                                                                                              |
+| screenshot_processing_timeout                            | 3600                                                                                                                                               |
+| sync_screenshots                                         | false                                                                                                                                              |
+| verify_only                                              | false                                                                                                                                              |
+| reject_if_possible                                       | false                                                                                                                                              |
+| version_check_wait_retry_limit                           | 7                                                                                                                                                  |
+| phased_release                                           | false                                                                                                                                              |
+| reset_ratings                                            | false                                                                                                                                              |
+| dev_portal_team_id                                       | 2W8PDVJT69                                                                                                                                         |
+| run_precheck_before_submit                               | true                                                                                                                                               |
+| precheck_default_rule_level                              | warn                                                                                                                                               |
+| ignore_language_directory_validation                     | false                                                                                                                                              |
++----------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[12:55:16]: Making sure the latest version on App Store Connect matches '1.0'...
+[12:55:16]: '1.0' is the latest version on App Store Connect
+[12:55:16]: Running precheck before submitting to review, if you'd like to disable this check you can set run_precheck_before_submit to false
+[12:55:16]: Making sure we pass precheck 👮‍♀️ 👮 before we submit  🛫
+
++---------------------------------------------+
+|        Summary for precheck 2.243.0         |
++--------------------------+------------------+
+| default_rule_level       | warn             |
+| include_in_app_purchases | false            |
+| app_identifier           | app.sitefocus    |
+| api_key                  | API_KEY_REDACTED |
+| platform                 | ios              |
+| use_live                 | false            |
++--------------------------+------------------+
+
+[12:55:16]: Creating authorization token for App Store Connect API
+[12:55:16]: Checking app for precheck rule violations
+[12:55:19]: ✅  Passed: No negative  sentiment
+[12:55:19]: ✅  Passed: No placeholder text
+[12:55:19]: ✅  Passed: No mentioning  competitors
+[12:55:19]: ✅  Passed: No future functionality promises
+[12:55:19]: ✅  Passed: No words indicating test content
+[12:55:19]: ✅  Passed: No curse words
+[12:55:19]: ✅  Passed: No words indicating your IAP is free
+[12:55:19]: 😵  Failed: No incorrect or missing copyright date-> using a copyright year in the future, or missing a copyright year
+[12:55:19]: 😵  Failed: No broken urls-> unreachable URLs in app metadata
++--------------------------------------------------------+
+|                   Potential problems                   |
++----------------------+---------------------------------+
+| Field                | Failure reason                  |
++----------------------+---------------------------------+
+| copyright            | missing copyright year          |
+| support URL: (en-US) | HTTP 405: https://sitefocus.app |
++----------------------+---------------------------------+
+[12:55:19]: precheck 👮‍♀️ 👮  found one or more potential metadata problems, but this won't prevent fastlane from completing 👍
+[12:55:20]: Selecting existing build-number: 4
+[12:55:20]: Selecting build 1.0 (4)...
+[12:55:22]: Successfully selected build
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                                                Lane Context                                                                                                 |
++--------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| DEFAULT_PLATFORM               | ios                                                                                                                                                                        |
+| PLATFORM_NAME                  | ios                                                                                                                                                                        |
+| LANE_NAME                      | ios release                                                                                                                                                                |
+| KEYCHAIN_PATH                  | ~/Library/Keychains/ci_keychain                                                                                                                                            |
+| ORIGINAL_DEFAULT_KEYCHAIN      | /Users/runner/Library/Keychains/login.keychain-db                                                                                                                          |
+| CERT_FILE_PATH                 | /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/8RLC6A7TP5.cer                             |
+| CERT_CERTIFICATE_ID            | 8RLC6A7TP5                                                                                                                                                                 |
+| SIGH_PROFILE_PATH              | /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/AppStore_app.sitefocus.mobileprovision     |
+| SIGH_PROFILE_PATHS             | ["/Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/AppStore_app.sitefocus.mobileprovision"] |
+| SIGH_UDID                      | efd7d40b-91e7-405d-adde-7638083f389b                                                                                                                                       |
+| SIGH_UUID                      | efd7d40b-91e7-405d-adde-7638083f389b                                                                                                                                       |
+| SIGH_NAME                      | app.sitefocus AppStore 1798462053                                                                                                                                          |
+| SIGH_PROFILE_TYPE              | app-store                                                                                                                                                                  |
+| LATEST_TESTFLIGHT_BUILD_NUMBER | 3                                                                                                                                                                          |
+| LATEST_TESTFLIGHT_VERSION      | 1.0                                                                                                                                                                        |
+| GYM_BUILD_TIME                 | 45.097375000000056                                                                                                                                                         |
+| IPA_OUTPUT_PATH                | /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/dist/SiteFocus.ipa                         |
+| XCODEBUILD_ARCHIVE             | /Users/runner/Library/Developer/Xcode/Archives/2026-12-28/SiteFocus 2026-12-28 12.47.43.xcarchive                                                                          |
+| DSYM_OUTPUT_PATH               | /Users/runner/work/Standalone-Sitefocus-app-all-versions/Standalone-Sitefocus-app-all-versions/sitefocus-standalone-rebuilt/ios/dist/SiteFocus.app.dSYM.zip                |
++--------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+[12:55:26]: Called from Fastfile at line 288
+[12:55:26]: ```
+[12:55:26]:     286:	
+[12:55:26]:     287:	    # 2. Attach the processed build to the App Store version and submit for official App Store Review
+[12:55:26]:  => 288:	    upload_to_app_store(
+[12:55:26]:     289:	      api_key: api_key,
+[12:55:26]:     290:	      app_identifier: "app.sitefocus",
+[12:55:26]: ```
+
++----------------------------------------------------------+
+|                     fastlane summary                     |
++------+-------------------------------------+-------------+
+| Step | Action                              | Time (in s) |
++------+-------------------------------------+-------------+
+| 1    | opt_out_usage                       | 0           |
+| 2    | default_platform                    | 0           |
+| 3    | app_store_connect_api_key           | 0           |
+| 4    | Switch to ios build_signed_ipa lane | 0           |
+| 5    | create_keychain                     | 0           |
+| 6    | import_certificate                  | 0           |
+| 7    | get_certificates                    | 2           |
+| 8    | get_provisioning_profile            | 2           |
+| 9    | latest_testflight_build_number      | 0           |
+| 10   | update_code_signing_settings        | 0           |
+| 11   | build_app                           | 56          |
+| 12   | upload_to_testflight                | 402         |
+| 💥   | upload_to_app_store                 | 10          |
++------+-------------------------------------+-------------+
+
+[12:55:26]: fastlane finished with errors
+
+Looking for related GitHub issues on fastlane/fastlane...
+
+/usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/spaceship/lib/spaceship/connect_api/api_client.rb:235:in 'Spaceship::ConnectAPI::APIClient#handle_response': [!] appStoreVersions with id '36f77b35-39bf-4c98-967a-a6930ddd4ec7' is not in valid state. - This resource cannot be reviewed, please check associated errors to see why. (Spaceship::UnexpectedResponse)
+The provided entity is missing a required attribute - You must provide a value for the attribute 'privacyPolicyUrl' with this request
+App screenshot missing (IPHONE_DYNAMIC_ISLAND). - A screenshot for one of the following types is required but was not provided: IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE, IPHONE_FACE_ID_LARGE_PROFILE, IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE
+Answers to what data your app collects and how it's used are needed. - You must have published answers to your app's data usages.
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/spaceship/lib/spaceship/connect_api/api_client.rb:127:in 'Spaceship::ConnectAPI::APIClient#post'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/spaceship/lib/spaceship/connect_api/tunes/tunes.rb:1540:in 'Spaceship::ConnectAPI::Tunes::API#post_review_submission_item'
+	from /usr/local/Cellar/ruby@3.4/3.4.10/lib/ruby/3.4.0/forwardable.rb:240:in 'Spaceship::ConnectAPI.post_review_submission_item'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/spaceship/lib/spaceship/connect_api/models/review_submission.rb:69:in 'Spaceship::ConnectAPI::ReviewSubmission#add_app_store_version_to_review_items'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/deliver/lib/deliver/submit_for_review.rb:49:in 'Deliver::SubmitForReview#create_review_submission'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/deliver/lib/deliver/submit_for_review.rb:25:in 'Deliver::SubmitForReview#submit!'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/deliver/lib/deliver/runner.rb:322:in 'Deliver::Runner#submit_for_review'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/deliver/lib/deliver/runner.rb:95:in 'Deliver::Runner#run'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/actions/upload_to_app_store.rb:25:in 'Fastlane::Actions::UploadToAppStoreAction.run'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:265:in 'block (2 levels) in Fastlane::Runner#execute_action'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/actions/actions_helper.rb:69:in 'Fastlane::Actions.execute_action'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:257:in 'block in Fastlane::Runner#execute_action'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:231:in 'Dir.chdir'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:231:in 'Fastlane::Runner#execute_action'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:158:in 'Fastlane::Runner#trigger_action_by_name'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/fast_file.rb:154:in 'Fastlane::FastFile#method_missing'
+	from Fastfile:288:in 'block (2 levels) in Fastlane::FastFile#parsing_binding'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/lane.rb:41:in 'Fastlane::Lane#call'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:49:in 'block in Fastlane::Runner#execute'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:45:in 'Dir.chdir'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:45:in 'Fastlane::Runner#execute'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/lane_manager.rb:46:in 'Fastlane::LaneManager.cruise_lane'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/command_line_handler.rb:34:in 'Fastlane::CommandLineHandler.handle'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/commands_generator.rb:110:in 'block (2 levels) in Fastlane::CommandsGenerator#run'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/commander-6.0.0/lib/commander/command.rb:204:in 'Commander::Command#call'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/commander-6.0.0/lib/commander/command.rb:176:in 'Commander::Command#run'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/commander-6.0.0/lib/commander/runner.rb:424:in 'Commander::Runner#run_active_command'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane_core/lib/fastlane_core/ui/fastlane_runner.rb:129:in 'Commander::Runner#run!'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/commander-6.0.0/lib/commander/delegates.rb:25:in 'Commander::Delegates#run!'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/commands_generator.rb:372:in 'Fastlane::CommandsGenerator#run'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/commands_generator.rb:43:in 'Fastlane::CommandsGenerator.start'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/fastlane/lib/fastlane/cli_tools_distributor.rb:144:in 'Fastlane::CLIToolsDistributor.take_off'
+	from /usr/local/lib/ruby/gems/3.4.0/gems/fastlane-2.243.0/bin/fastlane:25:in '<top (required)>'
+	from /usr/local/lib/ruby/site_ruby/3.4.0/rubygems.rb:321:in 'Kernel#load'
+	from /usr/local/lib/ruby/site_ruby/3.4.0/rubygems.rb:321:in 'Gem.activate_and_load_bin_path'
+	from /usr/local/lib/ruby/gems/3.4.0/bin/fastlane:25:in '<main>'
+Error: Process completed with exit code 1.

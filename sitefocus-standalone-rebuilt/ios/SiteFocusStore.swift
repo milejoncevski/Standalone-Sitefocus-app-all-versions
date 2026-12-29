@@ -289,7 +289,7 @@ final class SiteFocusStore: ObservableObject {
     }
 
     @MainActor
-    func signUp(name: String, email: String, password: String) async {
+    func signUp(name: String, email: String, password: String, organizationId: Int? = nil) async {
         let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
         let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanEmail.isEmpty, !password.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -304,7 +304,7 @@ final class SiteFocusStore: ObservableObject {
         let fallbackName = cleanName.isEmpty ? raw.replacingOccurrences(of: ".", with: " ").capitalized : cleanName
 
         do {
-            let token = try await SiteFocusApiClient.shared.signup(name: fallbackName, email: cleanEmail, password: password)
+            let token = try await SiteFocusApiClient.shared.signup(name: fallbackName, email: cleanEmail, password: password, organizationId: organizationId)
             await hydrateSession(token: token, fallbackName: fallbackName)
         } catch {
             self.authToken = nil

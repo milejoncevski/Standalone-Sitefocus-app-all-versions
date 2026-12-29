@@ -5,11 +5,16 @@ import UniformTypeIdentifiers
 struct LoginView: View {
     @EnvironmentObject private var store: SiteFocusStore
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @State private var isSignup = false
+    @State private var authMode: String = "login" // login | signup | forgot | reset
     @State private var name = ""
     @State private var email = "mile.joncevski@vaddcs.com"
     @State private var password = ""
-    @State private var resetSent = false
+    @State private var resetToken = ""
+    @State private var localMessage: String? = nil
+    @State private var localError: String? = nil
+    @State private var isWorking = false
+    @State private var publicOrgs: [(id: Int, name: String)] = []
+    @State private var selectedOrgId: Int = 0
 
     var body: some View {
         GeometryReader { geo in
@@ -94,56 +99,144 @@ struct LoginView: View {
             VStack(spacing: 4) {
                 Text("VADD").font(.title.weight(.black)).tracking(-1)
                 Text("CONSTRUCTION SERVICES").font(.caption2.bold()).tracking(2)
-                Text(isSignup ? "Create your account" : "Login to your account")
+                Text(authMode == "signup" ? "Create your account" : authMode == "forgot" ? "Reset your password" : authMode == "reset" ? "Enter token & new password" : "Login to your account")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
-            if isSignup {
+            if authMode == "signup" {
                 TextField("Full Name", text: $name)
                     .textFieldStyle(.roundedBorder)
             }
-            TextField("Email", text: $email)
-                .textFieldStyle(.roundedBorder)
-                .keyboardType(.emailAddress)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            SecureField("Password", text: $password)
-                .textFieldStyle(.roundedBorder)
-            if !isSignup {
+            if authMode != "reset" {
+                TextField("Email", text: $email)
+                    .textFieldStyle(.roundedBorder)
+                    .keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            }
+            if authMode == "reset" {
+                TextField("Reset Token", text: $resetToken)
+                    .textFieldStyle(.roundedBorder)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            }
+            if authMode == "login" || authMode == "signup" || authMode == "reset" {
+                SecureField(authMode == "reset" ? "New Password" : "Password", text: $password)
+                    .textFieldStyle(.roundedBorder)
+            }
+            if authMode == "signup" && !publicOrgs.isEmpty {
+                Picker("Organization (optional)", selection: $selectedOrgId) {
+                    Text("None").tag(0)
+                    ForEach(publicOrgs, id: \.id) { org in
+                        Text(org.name).tag(org.id)
+                    }
+                }
+                .pickerStyle(.menu)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            if authMode == "login" {
                 HStack {
                     Spacer()
                     Button("Forgot password?") {
-                        Task { await SiteFocusApiClient.shared.resetPassword(email: email); resetSent = true }
+                        localError = nil
+                        localMessage = nil
+                        authMode = "forgot"
                     }
                     .font(.caption)
                     .foregroundColor(.secondary)
                 }
             }
-            if resetSent {
-                Text("Reset instructions sent.").font(.caption2).foregroundColor(.blue)
+            if let localMessage {
+                Text(localMessage)
+                    .font(.caption2)
+                    .foregroundColor(Color(hex: "#0F766E"))
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if let err = store.authError {
+            if let err = localError ?? store.authError {
                 Text(err)
                     .font(.caption)
                     .foregroundColor(.red)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Button(store.isSigningIn ? "Please wait..." : (isSignup ? "Create account" : "Sign in")) {
-                Task {
-                    if isSignup {
-                        await store.signUp(name: name, email: email, password: password)
-                    } else {
+            Button((store.isSigningIn || isWorking) ? "Please wait..." : (authMode == "signup" ? "Create account" : authMode == "forgot" ? "Send reset link" : authMode == "reset" ? "Update password" : "Sign in")) {
+                localError = nil
+                localMessage = nil
+                Task { @MainActor in
+                    switch authMode {
+                    case "signup":
+                        await store.signUp(name: name, email: email, password: password, organizationId: selectedOrgId > 0 ? selectedOrgId : nil)
+                    case "forgot":
+                        let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !cleanEmail.isEmpty else {
+                            localError = "Enter your email address."
+                            return
+                        }
+                        isWorking = true
+                        defer { isWorking = false }
+                        do {
+                            try await SiteFocusApiClient.shared.resetPassword(email: cleanEmail)
+                            localMessage = "Reset instructions sent to \(cleanEmail)."
+                        } catch {
+                            localError = error.localizedDescription
+                        }
+                    case "reset":
+                        let cleanTok = resetToken.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !cleanTok.isEmpty, !password.isEmpty else {
+                            localError = "Reset token and new password are required."
+                            return
+                        }
+                        isWorking = true
+                        defer { isWorking = false }
+                        do {
+                            try await SiteFocusApiClient.shared.confirmResetPassword(token: cleanTok, newPassword: password)
+                            resetToken = ""
+                            password = ""
+                            localMessage = "Password updated. Sign in with your new password."
+                            authMode = "login"
+                        } catch {
+                            localError = error.localizedDescription
+                        }
+                    default:
                         await store.signIn(email: email, password: password)
                     }
                 }
             }
-            .disabled(store.isSigningIn)
+            .disabled(store.isSigningIn || isWorking)
             .frame(maxWidth: .infinity)
             .buttonStyle(.borderedProminent)
             .tint(Color(hex: "#1D6FE8"))
 
-            Button(isSignup ? "Already have an account? Sign in" : "Create a new account") {
-                isSignup.toggle()
+            HStack {
+                if authMode == "login" {
+                    Button("Create a new account") {
+                        localError = nil
+                        localMessage = nil
+                        authMode = "signup"
+                        Task { @MainActor in
+                            if publicOrgs.isEmpty {
+                                publicOrgs = await SiteFocusApiClient.shared.fetchPublicOrganizations()
+                            }
+                        }
+                    }
+                } else if authMode == "forgot" {
+                    Button("Have token?") {
+                        localError = nil
+                        localMessage = nil
+                        authMode = "reset"
+                    }
+                    Spacer()
+                    Button("Back to sign in") {
+                        localError = nil
+                        localMessage = nil
+                        authMode = "login"
+                    }
+                } else {
+                    Button("Already have an account? Sign in") {
+                        localError = nil
+                        localMessage = nil
+                        authMode = "login"
+                    }
+                }
             }
             .font(.caption2)
         }
@@ -524,6 +617,8 @@ struct WorkersView: View {
     @State private var showCsvFilePicker = false
     @State private var csvText = "first_name,last_name,email,phone,organization,title,badge_mac\n"
     @State private var bulkError: String? = nil
+    @State private var bulkValidationText: String? = nil
+    @State private var isValidatingCsv = false
     @State private var isUploadingCsv = false
 
     // Trail & Badges
@@ -779,9 +874,28 @@ struct WorkersView: View {
                         .padding(8)
                         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.gray.opacity(0.3)))
 
+                    Button(isValidatingCsv ? "Validating..." : "Validate CSV") {
+                        validateBulkCsvUpload()
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(isValidatingCsv || isUploadingCsv || parsedRows.isEmpty)
+
                     Text("\(parsedRows.count) worker row(s) ready to upload")
                         .font(.caption.bold())
                         .foregroundColor(parsedRows.isEmpty ? .secondary : Color(hex: "#0F766E"))
+
+                    if let bulkValidationText {
+                        ScrollView {
+                            Text(bulkValidationText)
+                                .font(.system(.caption2, design: .monospaced))
+                                .foregroundColor(Color(hex: "#0F766E"))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .frame(maxHeight: 110)
+                        .padding(8)
+                        .background(Color(hex: "#F0FDFA"))
+                        .cornerRadius(8)
+                    }
 
                     if let bulkError {
                         Text(bulkError)
@@ -919,6 +1033,29 @@ struct WorkersView: View {
         }
     }
 
+    private func validateBulkCsvUpload() {
+        let rows = SiteFocusStore.parseCsvWorkersToRows(csvText)
+        guard !rows.isEmpty else {
+            bulkError = "Add at least one worker row before validating."
+            return
+        }
+        bulkError = nil
+        bulkValidationText = nil
+        isValidatingCsv = true
+        Task { @MainActor in
+            defer { isValidatingCsv = false }
+            guard let token = store.authToken else {
+                bulkError = "Session expired. Please sign in again."
+                return
+            }
+            do {
+                bulkValidationText = try await SiteFocusApiClient.shared.validateBulkUploadWorkersRows(projectId: project.id, rows: rows, token: token)
+            } catch {
+                bulkError = error.localizedDescription
+            }
+        }
+    }
+
     private func submitBulkCsvUpload() {
         let rows = SiteFocusStore.parseCsvWorkersToRows(csvText)
         guard !rows.isEmpty else {
@@ -938,6 +1075,7 @@ struct WorkersView: View {
                 await store.loadLiveProjectData(for: project)
                 actionStatus = "Uploaded \(rows.count) worker(s)."
                 actionError = nil
+                bulkValidationText = nil
                 showBulkCsvSheet = false
             } catch {
                 bulkError = error.localizedDescription
@@ -1212,6 +1350,7 @@ struct OrganizationsView: View {
     @State private var pocEmail = ""
     @State private var isPrimary = false
     @State private var showOnOverview = true
+    @State private var editOrgGlobal = false
     @State private var formError: String? = nil
     @State private var isSaving = false
 
@@ -1279,6 +1418,22 @@ struct OrganizationsView: View {
                             .font(.caption.bold())
                             .buttonStyle(.bordered)
                         }
+                        if store.isAdmin && org.serverId > 0 {
+                            Button("Delete Global", role: .destructive) {
+                                Task { @MainActor in
+                                    guard let token = store.authToken else { return }
+                                    do {
+                                        try await SiteFocusApiClient.shared.deleteGlobalOrganization(orgId: org.serverId, token: token)
+                                        orgError = nil
+                                        await store.loadLiveProjectData(for: project)
+                                    } catch {
+                                        orgError = error.localizedDescription
+                                    }
+                                }
+                            }
+                            .font(.caption.bold())
+                            .buttonStyle(.bordered)
+                        }
                     }
                 }
                 .padding(.vertical, 4)
@@ -1311,6 +1466,9 @@ struct OrganizationsView: View {
                         TextField("POC Email", text: $pocEmail).keyboardType(.emailAddress).textInputAutocapitalization(.never)
                         Toggle("Primary Organization", isOn: $isPrimary)
                         Toggle("Show on Overview", isOn: $showOnOverview)
+                        if editingOrg != nil && store.isAdmin {
+                            Toggle("Update global organization record", isOn: $editOrgGlobal)
+                        }
                     }
                     if let formError {
                         Section {
@@ -1356,6 +1514,7 @@ struct OrganizationsView: View {
         pocEmail = ""
         isPrimary = false
         showOnOverview = true
+        editOrgGlobal = false
         formError = nil
         showOrgForm = true
     }
@@ -1371,6 +1530,7 @@ struct OrganizationsView: View {
         pocEmail = org.pocEmail
         isPrimary = org.isPrimary
         showOnOverview = org.showOnOverview
+        editOrgGlobal = false
         formError = nil
         showOrgForm = true
     }
@@ -1401,11 +1561,21 @@ struct OrganizationsView: View {
             do {
                 guard let token = store.authToken else { return }
                 if let editing = editingOrg, editing.serverId > 0 {
-                    try await SiteFocusApiClient.shared.updateOrganization(projectId: project.id, orgId: editing.serverId, payload: payload, token: token)
+                    if editOrgGlobal && store.isAdmin {
+                        let globalPayload: [String: Any] = [
+                            "name": cleanName,
+                            "comapny_division": orgDivision,
+                            "organization_role": orgRole
+                        ]
+                        try await SiteFocusApiClient.shared.updateGlobalOrganization(orgId: editing.serverId, payload: globalPayload, token: token)
+                    } else {
+                        try await SiteFocusApiClient.shared.updateOrganization(projectId: project.id, orgId: editing.serverId, payload: payload, token: token)
+                    }
                 } else {
                     try await SiteFocusApiClient.shared.addOrganization(projectId: project.id, payload: payload, token: token)
                 }
                 await store.loadLiveProjectData(for: project)
+                editOrgGlobal = false
                 showOrgForm = false
             } catch {
                 formError = error.localizedDescription
@@ -1422,6 +1592,8 @@ struct GroupMessageView: View {
     @State private var statusText: String? = nil
     @State private var errorText: String? = nil
     @State private var isSending = false
+    @State private var smsJobStatusText: String? = nil
+    @State private var pollTask: Task<Void, Never>? = nil
 
     var body: some View {
         Form {
@@ -1441,6 +1613,8 @@ struct GroupMessageView: View {
                     }
                     errorText = nil
                     statusText = nil
+                    smsJobStatusText = nil
+                    pollTask?.cancel()
                     isSending = true
                     Task { @MainActor in
                         defer { isSending = false }
@@ -1448,11 +1622,13 @@ struct GroupMessageView: View {
                             guard let token = store.authToken else { return }
                             let audKey = audience.contains("7 days") ? "7d" : "24h"
                             let res = try await SiteFocusApiClient.shared.sendGroupSms(projectId: project.id, message: cleanMsg, audience: audKey, token: token)
-                            if let jobId = res["job_id"] ?? res["id"] {
-                                _ = try? await SiteFocusApiClient.shared.fetchSmsJobStatus(jobId: "\(jobId)", token: token)
-                            }
                             message = ""
                             statusText = "SMS/MMS broadcast queued for: \(audience)"
+                            if let jobId = res["job_id"] ?? res["id"] {
+                                let jobIdStr = "\(jobId)"
+                                smsJobStatusText = "Job \(jobIdStr): queued"
+                                startPollingSmsJob(jobId: jobIdStr, token: token)
+                            }
                         } catch {
                             errorText = error.localizedDescription
                         }
@@ -1468,11 +1644,45 @@ struct GroupMessageView: View {
                 if let statusText {
                     Text(statusText).font(.caption).foregroundColor(Color(hex: "#0F766E"))
                 }
+                if let smsJobStatusText {
+                    Text(smsJobStatusText)
+                        .font(.system(.caption, design: .monospaced))
+                        .foregroundColor(.secondary)
+                }
             }
         }
         .frame(maxWidth: 960)
         .frame(maxWidth: .infinity)
         .navigationTitle("Group Message")
+        .onDisappear {
+            pollTask?.cancel()
+            pollTask = nil
+        }
+    }
+
+    private func startPollingSmsJob(jobId: String, token: String) {
+        pollTask?.cancel()
+        pollTask = Task { @MainActor in
+            for _ in 0..<20 {
+                if Task.isCancelled { return }
+                do {
+                    let st = try await SiteFocusApiClient.shared.fetchSmsJobStatus(jobId: jobId, token: token)
+                    let state = String(describing: st["status"] ?? "pending").lowercased()
+                    var parts: [String] = ["Job \(jobId): \(state)"]
+                    if let sent = st["sent_count"] { parts.append("sent \(sent)") }
+                    if let failed = st["failed_count"] { parts.append("failed \(failed)") }
+                    if let total = st["total_count"] { parts.append("total \(total)") }
+                    smsJobStatusText = parts.joined(separator: " · ")
+                    if ["completed", "complete", "done", "sent", "failed", "error", "cancelled"].contains(state) {
+                        return
+                    }
+                } catch {
+                    smsJobStatusText = "Job \(jobId): status check failed"
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+            }
+        }
     }
 }
 

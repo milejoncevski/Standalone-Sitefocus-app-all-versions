@@ -286,9 +286,10 @@ object SiteFocusApiClient {
 
     suspend fun login(email: String, password: String): String? = loginWithResult(email, password).first
 
-    suspend fun signup(name: String, email: String, password: String): Pair<String?, String?> {
+    suspend fun signup(name: String, email: String, password: String, organizationId: Int? = null): Pair<String?, String?> {
         return try {
             val body = JSONObject().put("name", name).put("email", email).put("password", password)
+            if (organizationId != null && organizationId > 0) body.put("organization_id", organizationId)
             val raw = request(SiteFocusEndpoints.SIGNUP, method = "POST", jsonBody = body)
             val json = JSONObject(raw)
             val token = json.safeString("authToken", "accessToken", "token").ifBlank { null }
@@ -298,11 +299,31 @@ object SiteFocusApiClient {
         }
     }
 
+    suspend fun fetchPublicOrganizations(): List<Pair<Int, String>> = runCatching {
+        val arr = unwrapJsonArray(request(SiteFocusEndpoints.PUBLIC_ORGS)) ?: JSONArray()
+        buildList {
+            for (i in 0 until arr.length()) {
+                val obj = arr.optJSONObject(i) ?: continue
+                val id = obj.safeInt("id", default = 0)
+                val name = obj.safeString("name", "organization_name")
+                if (id > 0 && name.isNotBlank()) add(id to name)
+            }
+        }
+    }.getOrDefault(emptyList())
+
     suspend fun resetPassword(email: String): Pair<Boolean, String?> = try {
         request(SiteFocusEndpoints.FORGOT_PASSWORD, method = "POST", jsonBody = JSONObject().put("email", email))
         true to null
     } catch (e: Exception) {
         false to (e.message ?: "Reset password request failed.")
+    }
+
+    suspend fun confirmResetPassword(resetToken: String, newPassword: String): Pair<Boolean, String?> = try {
+        val body = JSONObject().put("token", resetToken.trim()).put("password", newPassword)
+        request(SiteFocusEndpoints.RESET_PASSWORD, method = "POST", jsonBody = body)
+        true to null
+    } catch (e: Exception) {
+        false to (e.message ?: "Password reset failed.")
     }
 
     suspend fun ping(token: String) = runCatching {
@@ -541,6 +562,20 @@ object SiteFocusApiClient {
         "first_name,last_name,email,phone,organization,title,badge_mac\\n" to (e.message ?: "Failed to load CSV template.")
     }
 
+    suspend fun validateBulkUploadWorkersWithResult(
+        projectId: Int,
+        rows: JSONArray,
+        token: String
+    ): Pair<String?, String?> = try {
+        val body = JSONObject()
+            .put("rows", rows)
+            .put("dry_run", true)
+        val raw = request(SiteFocusEndpoints.bulkUploadWorkers(projectId), method = "POST", token = token, jsonBody = body)
+        (raw.ifBlank { "Validation passed." }) to null
+    } catch (e: Exception) {
+        null to (e.message ?: "Bulk CSV validation failed.")
+    }
+
     suspend fun bulkUploadWorkersWithResult(
         projectId: Int,
         rows: JSONArray,
@@ -561,7 +596,7 @@ object SiteFocusApiClient {
 
     suspend fun createBadgeWithResult(projectId: Int, mac: String, token: String): Pair<Boolean, String?> = try {
         val cleanMac = mac.trim().uppercase()
-        val body = JSONObject().put("mac", cleanMac).put("mac_address", cleanMac)
+        val body = JSONObject().put("mac", cleanMac).put("badge_mac", cleanMac).put("mac_address", cleanMac)
         request(SiteFocusEndpoints.createBadge(projectId), method = "POST", token = token, jsonBody = body)
         true to null
     } catch (e: Exception) {
@@ -681,6 +716,32 @@ object SiteFocusApiClient {
         true to null
     } catch (e: Exception) {
         false to (e.message ?: "Failed to remove organization.")
+    }
+
+    suspend fun updateGlobalOrganizationWithResult(
+        orgId: Int,
+        name: String,
+        division: String,
+        role: String,
+        token: String
+    ): Pair<Boolean, String?> = try {
+        val cleanDiv = division.ifBlank { "General" }
+        val cleanRole = role.trim().ifBlank { "Contractor" }
+        val body = JSONObject()
+            .put("name", name.trim())
+            .put("comapny_division", cleanDiv)
+            .put("organization_role", cleanRole)
+        request(SiteFocusEndpoints.globalOrgById(orgId), method = "PATCH", token = token, jsonBody = body)
+        true to null
+    } catch (e: Exception) {
+        false to (e.message ?: "Failed to update global organization.")
+    }
+
+    suspend fun deleteGlobalOrganizationWithResult(orgId: Int, token: String): Pair<Boolean, String?> = try {
+        request(SiteFocusEndpoints.globalOrgById(orgId), method = "DELETE", token = token)
+        true to null
+    } catch (e: Exception) {
+        false to (e.message ?: "Failed to delete global organization.")
     }
 
     suspend fun fetchMonitors(projectId: Int, token: String): JSONArray? = runCatching {
@@ -1185,6 +1246,45 @@ fun SiteFocusStandaloneApp(modifier: Modifier = Modifier) {
                         }
                         isSigningIn = false
                     }
+                },
+                onSignUp = { name, email, password, orgId ->
+                    val cleanEmail = email.trim()
+                    if (cleanEmail.isBlank() || password.isBlank()) {
+                        authError = "Email and password are required."
+                        return@LoginScreen
+                    }
+                    authError = null
+                    isSigningIn = true
+                    val raw = cleanEmail.substringBefore("@").replace(".", " ")
+                    val fallback = name.trim().ifBlank {
+                        if (raw.isBlank()) "User" else raw.split(" ").joinToString(" ") { p -> p.replaceFirstChar { it.uppercase() } }
+                    }
+                    scope.launch {
+                        val (token, signupErr) = SiteFocusApiClient.signup(fallback, cleanEmail, password, orgId)
+                        if (token != null) {
+                            authToken = token
+                            projects.clear()
+                            clearProjectData()
+                            SiteFocusApiClient.ping(token)
+                            val (me, meErr) = SiteFocusApiClient.fetchMeWithError(token)
+                            if (me != null) applyMeToState(me, fallback) else {
+                                currentUsername = fallback
+                                isAdmin = false
+                                syncError = meErr ?: "Could not load projects from Xano."
+                            }
+                            val liveTrades = SiteFocusApiClient.fetchTrades(token)
+                            if (liveTrades.isNotEmpty()) { tradeOptions.clear(); tradeOptions.addAll(liveTrades) }
+                            val liveDivs = SiteFocusApiClient.fetchDivisions(token)
+                            if (liveDivs.isNotEmpty()) { divisionOptions.clear(); divisionOptions.addAll(liveDivs) }
+                            isAuthenticated = true
+                        } else {
+                            authToken = null
+                            isAdmin = false
+                            isAuthenticated = false
+                            authError = signupErr ?: "Signup failed."
+                        }
+                        isSigningIn = false
+                    }
                 }
             )
         } else {
@@ -1282,6 +1382,7 @@ fun SiteFocusStandaloneApp(modifier: Modifier = Modifier) {
                                     project = current,
                                     screen = activeScreen,
                                     authToken = authToken,
+                                    isAdmin = isAdmin,
                                     isSyncing = isSyncing,
                                     syncError = syncError,
                                     actionNotice = actionNotice,
@@ -1351,6 +1452,7 @@ fun SiteFocusStandaloneApp(modifier: Modifier = Modifier) {
                                     project = current,
                                     screen = activeScreen,
                                     authToken = authToken,
+                                    isAdmin = isAdmin,
                                     isSyncing = isSyncing,
                                     syncError = syncError,
                                     actionNotice = actionNotice,
@@ -1386,10 +1488,190 @@ fun SiteFocusStandaloneApp(modifier: Modifier = Modifier) {
 fun LoginScreen(
     authError: String?,
     isSigningIn: Boolean,
-    onSignIn: (String, String) -> Unit
+    onSignIn: (String, String) -> Unit,
+    onSignUp: (String, String, String, Int?) -> Unit
 ) {
+    val scope = rememberCoroutineScope()
+    var authMode by remember { mutableStateOf("login") } // login | signup | forgot | reset
+    var fullName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("mile.joncevski@vaddcs.com") }
     var password by remember { mutableStateOf("") }
+    var resetToken by remember { mutableStateOf("") }
+    var localMsg by remember { mutableStateOf<String?>(null) }
+    var localErr by remember { mutableStateOf<String?>(null) }
+    var isWorking by remember { mutableStateOf(false) }
+    var publicOrgs by remember { mutableStateOf<List<Pair<Int, String>>>(emptyList()) }
+    var selectedOrgId by remember { mutableStateOf<Int?>(null) }
+
+    LaunchedEffect(authMode) {
+        if (authMode == "signup" && publicOrgs.isEmpty()) {
+            publicOrgs = SiteFocusApiClient.fetchPublicOrganizations()
+        }
+    }
+
+    @Composable
+    fun AuthFormCard(cardModifier: Modifier) {
+        Card(modifier = cardModifier) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("VADD", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
+                Text("CONSTRUCTION SERVICES", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
+                Text(
+                    when (authMode) {
+                        "signup" -> "Create your account"
+                        "forgot" -> "Reset your password"
+                        "reset" -> "Enter reset token & new password"
+                        else -> "Login to your account"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Gray
+                )
+                if (authMode == "signup") {
+                    OutlinedTextField(
+                        value = fullName,
+                        onValueChange = { fullName = it },
+                        label = { Text("Full Name") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                if (authMode != "reset") {
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { email = it },
+                        label = { Text("Email") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                if (authMode == "reset") {
+                    OutlinedTextField(
+                        value = resetToken,
+                        onValueChange = { resetToken = it },
+                        label = { Text("Reset Token") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                if (authMode == "login" || authMode == "signup" || authMode == "reset") {
+                    OutlinedTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        label = { Text(if (authMode == "reset") "New Password" else "Password") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                if (authMode == "signup" && publicOrgs.isNotEmpty()) {
+                    Text("Organization (optional)", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        FilterChip(
+                            selected = selectedOrgId == null,
+                            onClick = { selectedOrgId = null },
+                            label = { Text("None") }
+                        )
+                        publicOrgs.forEach { (id, orgName) ->
+                            FilterChip(
+                                selected = selectedOrgId == id,
+                                onClick = { selectedOrgId = id },
+                                label = { Text(orgName, maxLines = 1) }
+                            )
+                        }
+                    }
+                }
+                val displayErr = localErr ?: authError
+                if (displayErr != null) {
+                    Text(displayErr, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                }
+                if (localMsg != null) {
+                    Text(localMsg!!, color = Color(0xFF0F766E), style = MaterialTheme.typography.bodySmall)
+                }
+                Button(
+                    enabled = !isSigningIn && !isWorking,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        localErr = null
+                        localMsg = null
+                        when (authMode) {
+                            "login" -> onSignIn(email, password)
+                            "signup" -> onSignUp(fullName, email, password, selectedOrgId)
+                            "forgot" -> {
+                                val cleanEmail = email.trim()
+                                if (cleanEmail.isBlank()) {
+                                    localErr = "Enter your email address."
+                                    return@Button
+                                }
+                                isWorking = true
+                                scope.launch {
+                                    val (ok, err) = SiteFocusApiClient.resetPassword(cleanEmail)
+                                    isWorking = false
+                                    if (ok) localMsg = "Reset instructions sent to $cleanEmail." else localErr = err ?: "Request failed."
+                                }
+                            }
+                            "reset" -> {
+                                if (resetToken.trim().isBlank() || password.isBlank()) {
+                                    localErr = "Reset token and new password are required."
+                                    return@Button
+                                }
+                                isWorking = true
+                                scope.launch {
+                                    val (ok, err) = SiteFocusApiClient.confirmResetPassword(resetToken, password)
+                                    isWorking = false
+                                    if (ok) {
+                                        password = ""
+                                        resetToken = ""
+                                        localMsg = "Password updated. Sign in with your new password."
+                                        authMode = "login"
+                                    } else {
+                                        localErr = err ?: "Reset password failed."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ) {
+                    Text(
+                        when {
+                            isSigningIn || isWorking -> "Please wait..."
+                            authMode == "signup" -> "Create account"
+                            authMode == "forgot" -> "Send reset link"
+                            authMode == "reset" -> "Update password"
+                            else -> "Sign in"
+                        }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    if (authMode == "login") {
+                        TextButton(onClick = { localErr = null; localMsg = null; authMode = "forgot" }) {
+                            Text("Forgot password?", style = MaterialTheme.typography.labelSmall)
+                        }
+                        TextButton(onClick = { localErr = null; localMsg = null; authMode = "signup" }) {
+                            Text("Create account", style = MaterialTheme.typography.labelSmall)
+                        }
+                    } else if (authMode == "forgot") {
+                        TextButton(onClick = { localErr = null; localMsg = null; authMode = "reset" }) {
+                            Text("Have token?", style = MaterialTheme.typography.labelSmall)
+                        }
+                        TextButton(onClick = { localErr = null; localMsg = null; authMode = "login" }) {
+                            Text("Back to sign in", style = MaterialTheme.typography.labelSmall)
+                        }
+                    } else {
+                        TextButton(onClick = { localErr = null; localMsg = null; authMode = "login" }) {
+                            Text("Back to sign in", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+            }
+        }
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isWide = maxWidth >= 600.dp
@@ -1430,36 +1712,7 @@ fun LoginScreen(
                     modifier = Modifier.weight(1f).fillMaxHeight().padding(24.dp).verticalScroll(rememberScrollState()),
                     contentAlignment = Alignment.Center
                 ) {
-                    Card(modifier = Modifier.fillMaxWidth().widthIn(max = 340.dp)) {
-                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text("VADD", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
-                            Text("CONSTRUCTION SERVICES", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
-                            Text("Login to your account", style = MaterialTheme.typography.bodySmall)
-                            OutlinedTextField(
-                                value = email,
-                                onValueChange = { email = it },
-                                label = { Text("Email") },
-                                singleLine = true,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            OutlinedTextField(
-                                value = password,
-                                onValueChange = { password = it },
-                                label = { Text("Password") },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            if (authError != null) {
-                                Text(authError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                            }
-                            Button(onClick = { onSignIn(email, password) }, enabled = !isSigningIn, modifier = Modifier.fillMaxWidth()) {
-                                Text(if (isSigningIn) "Signing in..." else "Sign in")
-                            }
-                        }
-                    }
+                    AuthFormCard(cardModifier = Modifier.fillMaxWidth().widthIn(max = 360.dp))
                 }
             }
         } else {
@@ -1505,36 +1758,7 @@ fun LoginScreen(
                     modifier = Modifier.fillMaxWidth().padding(20.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Card(modifier = Modifier.fillMaxWidth().widthIn(max = 420.dp)) {
-                        Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text("VADD", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
-                            Text("CONSTRUCTION SERVICES", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
-                            Text("Login to your account", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
-                            OutlinedTextField(
-                                value = email,
-                                onValueChange = { email = it },
-                                label = { Text("Email") },
-                                singleLine = true,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            OutlinedTextField(
-                                value = password,
-                                onValueChange = { password = it },
-                                label = { Text("Password") },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            if (authError != null) {
-                                Text(authError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                            }
-                            Button(onClick = { onSignIn(email, password) }, enabled = !isSigningIn, modifier = Modifier.fillMaxWidth()) {
-                                Text(if (isSigningIn) "Signing in..." else "Sign in")
-                            }
-                        }
-                    }
+                    AuthFormCard(cardModifier = Modifier.fillMaxWidth().widthIn(max = 420.dp))
                 }
             }
         }
@@ -1701,6 +1925,7 @@ fun ProjectScreenRouter(
     project: SiteProject,
     screen: ProjectScreen,
     authToken: String?,
+    isAdmin: Boolean,
     isSyncing: Boolean,
     syncError: String?,
     actionNotice: String?,
@@ -1769,6 +1994,8 @@ fun ProjectScreenRouter(
     var showBulkUploadDialog by remember { mutableStateOf(false) }
     var bulkCsvText by remember { mutableStateOf("first_name,last_name,email,phone,organization,title,badge_mac\\n") }
     var bulkCsvErr by remember { mutableStateOf<String?>(null) }
+    var bulkValidationResult by remember { mutableStateOf<String?>(null) }
+    var isValidatingBulk by remember { mutableStateOf(false) }
     var isUploadingBulk by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val csvPickerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -1808,6 +2035,7 @@ fun ProjectScreenRouter(
     var isSavingOrg by remember { mutableStateOf(false) }
 
     var editingOrg by remember { mutableStateOf<OrganizationRecord?>(null) }
+    var editOrgGlobal by remember { mutableStateOf(false) }
 
     // Group message state
     var smsText by remember(project.id) { mutableStateOf("") }
@@ -2144,6 +2372,7 @@ fun ProjectScreenRouter(
                                         TextButton(onClick = {
                                             orgDialogErr = null
                                             editingOrg = o
+                                            editOrgGlobal = false
                                             aoName = o.name
                                             aoDivision = o.division
                                             aoRole = o.role
@@ -2169,6 +2398,21 @@ fun ProjectScreenRouter(
                                                     }
                                                 }
                                             }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                                        }
+                                        if (isAdmin) {
+                                            TextButton(onClick = {
+                                                val t = authToken ?: return@TextButton
+                                                onSetError(null)
+                                                scope.launch {
+                                                    val (ok, err) = SiteFocusApiClient.deleteGlobalOrganizationWithResult(o.id.toInt(), t)
+                                                    if (ok) {
+                                                        onSetNotice("Deleted global org \${o.name}")
+                                                        onSync()
+                                                    } else {
+                                                        onSetError(err ?: "Failed to delete global organization.")
+                                                    }
+                                                }
+                                            }) { Text("Delete Global", color = MaterialTheme.colorScheme.error) }
                                         }
                                     }
                                 }
@@ -2469,6 +2713,7 @@ fun ProjectScreenRouter(
                         Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                     }
                     badges.forEach { b ->
+                        var assignMenuExpanded by remember(b.id) { mutableStateOf(false) }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(b.mac, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
@@ -2482,6 +2727,30 @@ fun ProjectScreenRouter(
                                         if (ok) onSync() else badgeErr = err
                                     }
                                 }) { Text("Unassign") }
+                            } else if (workers.isNotEmpty()) {
+                                Box {
+                                    TextButton(onClick = { assignMenuExpanded = true }) {
+                                        Text("Assign")
+                                    }
+                                    DropdownMenu(
+                                        expanded = assignMenuExpanded,
+                                        onDismissRequest = { assignMenuExpanded = false }
+                                    ) {
+                                        workers.forEach { w ->
+                                            DropdownMenuItem(
+                                                text = { Text(w.fullName.ifBlank { "Worker #\${w.id}" }) },
+                                                onClick = {
+                                                    assignMenuExpanded = false
+                                                    val t = authToken ?: return@DropdownMenuItem
+                                                    scope.launch {
+                                                        val (ok, err) = SiteFocusApiClient.assignBadgeWithResult(project.id, b.id.toInt(), w.id, t)
+                                                        if (ok) { badgeErr = null; onSync() } else { badgeErr = err }
+                                                    }
+                                                }
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                         HorizontalDivider()
@@ -2527,17 +2796,42 @@ fun ProjectScreenRouter(
                     }
                     OutlinedTextField(
                         value = bulkCsvText,
-                        onValueChange = { bulkCsvText = it },
+                        onValueChange = { bulkCsvText = it; bulkValidationResult = null },
                         label = { Text("CSV Content") },
                         minLines = 4,
                         maxLines = 6,
                         modifier = Modifier.fillMaxWidth()
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedButton(
+                            enabled = !isValidatingBulk && !isUploadingBulk && parsedRows.length() > 0,
+                            onClick = {
+                                val t = authToken ?: return@OutlinedButton
+                                bulkCsvErr = null
+                                bulkValidationResult = null
+                                isValidatingBulk = true
+                                scope.launch {
+                                    val (res, err) = SiteFocusApiClient.validateBulkUploadWorkersWithResult(project.id, parsedRows, t)
+                                    isValidatingBulk = false
+                                    if (err != null) bulkCsvErr = err else bulkValidationResult = res
+                                }
+                            }
+                        ) { Text(if (isValidatingBulk) "Validating..." else "Validate CSV", maxLines = 1) }
+                    }
                     Text(
                         "Parsed \${parsedRows.length()} worker rows ready to upload.",
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFF0F766E)
                     )
+                    bulkValidationResult?.let { res ->
+                        Surface(color = Color(0xFFF0FDFA), shape = RoundedCornerShape(6.dp), modifier = Modifier.fillMaxWidth()) {
+                            Text(res, style = MaterialTheme.typography.labelSmall, color = Color(0xFF0F766E), modifier = Modifier.padding(8.dp))
+                        }
+                    }
                     bulkCsvErr?.let { err ->
                         Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                     }
@@ -2555,6 +2849,7 @@ fun ProjectScreenRouter(
                             isUploadingBulk = false
                             if (ok) {
                                 onSetNotice("Bulk uploaded \${parsedRows.length()} workers to project")
+                                bulkValidationResult = null
                                 showBulkUploadDialog = false
                                 onSync()
                             } else {
@@ -2600,6 +2895,12 @@ fun ProjectScreenRouter(
                         Text("Show on Overview")
                         Switch(checked = aoShowOverview, onCheckedChange = { aoShowOverview = it })
                     }
+                    if (isEditing && isAdmin) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                            Checkbox(checked = editOrgGlobal, onCheckedChange = { editOrgGlobal = it })
+                            Text("Update global organization record", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
                     orgDialogErr?.let { err ->
                         Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                     }
@@ -2632,6 +2933,14 @@ fun ProjectScreenRouter(
                                     showOnOverview = aoShowOverview,
                                     token = t
                                 )
+                            } else if (editOrgGlobal && isAdmin) {
+                                SiteFocusApiClient.updateGlobalOrganizationWithResult(
+                                    orgId = targetEdit.id.toInt(),
+                                    name = aoName,
+                                    division = aoDivision,
+                                    role = aoRole,
+                                    token = t
+                                )
                             } else {
                                 SiteFocusApiClient.updateProjectOrganizationWithResult(
                                     projectId = project.id,
@@ -2650,9 +2959,16 @@ fun ProjectScreenRouter(
                             }
                             isSavingOrg = false
                             if (ok) {
-                                onSetNotice(if (targetEdit == null) "Added \${aoName.trim()}" else "Updated \${aoName.trim()}")
+                                onSetNotice(
+                                    when {
+                                        targetEdit == null -> "Added \${aoName.trim()}"
+                                        editOrgGlobal && isAdmin -> "Updated global org \${aoName.trim()}"
+                                        else -> "Updated \${aoName.trim()}"
+                                    }
+                                )
                                 showAddOrgDialog = false
                                 editingOrg = null
+                                editOrgGlobal = false
                                 onSync()
                             } else {
                                 orgDialogErr = err ?: "Failed to save organization."

@@ -119,16 +119,38 @@ actor SiteFocusApiClient {
         return token
     }
 
-    func signup(name: String, email: String, password: String) async throws -> String {
-        let json = try await requestJSON(urlString: SiteFocusEndpoints.signup, method: "POST", body: ["name": name, "email": email, "password": password]) as? [String: Any]
+    func signup(name: String, email: String, password: String, organizationId: Int? = nil) async throws -> String {
+        var body: [String: Any] = ["name": name, "email": email, "password": password]
+        if let organizationId, organizationId > 0 {
+            body["organization_id"] = organizationId
+        }
+        let json = try await requestJSON(urlString: SiteFocusEndpoints.signup, method: "POST", body: body) as? [String: Any]
         guard let token = (json?["authToken"] as? String) ?? (json?["accessToken"] as? String) ?? (json?["token"] as? String), !token.isEmpty else {
             throw SiteFocusApiError.message("Signup response missing authToken.")
         }
         return token
     }
 
-    func resetPassword(email: String) async {
-        _ = try? await requestJSON(urlString: SiteFocusEndpoints.forgotPassword, method: "POST", body: ["email": email])
+    func fetchPublicOrganizations() async -> [(id: Int, name: String)] {
+        guard let raw = try? await requestJSON(urlString: SiteFocusEndpoints.publicOrgs) else { return [] }
+        return unwrapArray(raw).compactMap { item in
+            let id = (item["id"] as? Int) ?? Int((item["id"] as? String) ?? "") ?? 0
+            let name = (item["name"] as? String) ?? (item["organization_name"] as? String) ?? ""
+            guard id > 0, !name.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
+            return (id: id, name: name)
+        }
+    }
+
+    func resetPassword(email: String) async throws {
+        _ = try await requestJSON(urlString: SiteFocusEndpoints.forgotPassword, method: "POST", body: ["email": email])
+    }
+
+    func confirmResetPassword(token: String, newPassword: String) async throws {
+        _ = try await requestJSON(
+            urlString: SiteFocusEndpoints.resetPassword,
+            method: "POST",
+            body: ["token": token.trimmingCharacters(in: .whitespacesAndNewlines), "password": newPassword]
+        )
     }
 
     func ping(token: String) async {
@@ -237,6 +259,21 @@ actor SiteFocusApiClient {
         unwrapArray(try await requestJSON(urlString: SiteFocusEndpoints.workerTrail(projectId, workerId: workerId), token: token))
     }
 
+    func validateBulkUploadWorkersRows(projectId: Int, rows: [[String: Any]], token: String) async throws -> String {
+        let res = try await requestJSON(
+            urlString: SiteFocusEndpoints.bulkUploadWorkers(projectId),
+            method: "POST",
+            token: token,
+            body: ["rows": rows, "dry_run": true]
+        )
+        if JSONSerialization.isValidJSONObject(res),
+           let data = try? JSONSerialization.data(withJSONObject: res, options: [.prettyPrinted]),
+           let str = String(data: data, encoding: .utf8), !str.isEmpty {
+            return str
+        }
+        return "Validation passed."
+    }
+
     func bulkUploadWorkersRows(projectId: Int, rows: [[String: Any]], token: String) async throws {
         _ = try await requestJSON(
             urlString: SiteFocusEndpoints.bulkUploadWorkers(projectId),
@@ -270,7 +307,7 @@ actor SiteFocusApiClient {
 
     func createBadge(projectId: Int, mac: String, token: String) async throws {
         let upper = mac.trimmingCharacters(in: .whitespaces).uppercased()
-        _ = try await requestJSON(urlString: SiteFocusEndpoints.createBadge(projectId), method: "POST", token: token, body: ["mac": upper, "mac_address": upper])
+        _ = try await requestJSON(urlString: SiteFocusEndpoints.createBadge(projectId), method: "POST", token: token, body: ["mac": upper, "badge_mac": upper, "mac_address": upper])
     }
 
     func assignBadge(projectId: Int, badgeId: Int, workerId: Int, token: String) async throws {
@@ -299,6 +336,14 @@ actor SiteFocusApiClient {
 
     func removeOrganization(projectId: Int, orgId: Int, token: String) async throws {
         _ = try await requestJSON(urlString: SiteFocusEndpoints.projectOrgById(projectId, orgId: orgId), method: "DELETE", token: token)
+    }
+
+    func updateGlobalOrganization(orgId: Int, payload: [String: Any], token: String) async throws {
+        _ = try await requestJSON(urlString: SiteFocusEndpoints.globalOrgById(orgId), method: "PATCH", token: token, body: payload)
+    }
+
+    func deleteGlobalOrganization(orgId: Int, token: String) async throws {
+        _ = try await requestJSON(urlString: SiteFocusEndpoints.globalOrgById(orgId), method: "DELETE", token: token)
     }
 
     func fetchMonitors(projectId: Int, token: String) async throws -> [[String: Any]] {
