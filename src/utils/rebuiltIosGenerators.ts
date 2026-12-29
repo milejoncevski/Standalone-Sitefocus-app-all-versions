@@ -3099,6 +3099,7 @@ require "digest/sha1"
 require "fileutils"
 require "openssl"
 require "shellwords"
+require "time"
 
 default_platform(:ios)
 
@@ -3137,11 +3138,13 @@ platform :ios do
     system("security", "default-keychain", "-d", "user", "-s", actual_keychain_path)
     system("security", "unlock-keychain", "-p", keychain_password, actual_keychain_path)
 
-    # Ensure Apple WWDR G3 intermediate CA is present so macOS validates imported Distribution certs
-    wwdr_path = File.expand_path("AppleWWDRCAG3.cer")
-    if system("curl", "-fsSL", "https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer", "-o", wwdr_path)
-      system("security", "import", wwdr_path, "-k", actual_keychain_path, "-T", "/usr/bin/codesign", "-T", "/usr/bin/security")
-      FileUtils.rm_f(wwdr_path)
+    # Ensure Apple WWDR intermediates (G2, G3, G4, G6) are present so macOS validates any Distribution cert chain
+    %w[AppleWWDRCAG2.cer AppleWWDRCAG3.cer AppleWWDRCAG4.cer AppleWWDRCAG6.cer].each do |wwdr_name|
+      wwdr_path = File.expand_path(wwdr_name)
+      if system("curl", "-fsSL", "https://www.apple.com/certificateauthority/#{wwdr_name}", "-o", wwdr_path)
+        system("security", "import", wwdr_path, "-k", actual_keychain_path, "-T", "/usr/bin/codesign", "-T", "/usr/bin/security")
+        FileUtils.rm_f(wwdr_path)
+      end
     end
 
     # Reuse existing Distribution Certificate from GitHub Secrets (same secrets as WebWrapper)
@@ -3169,8 +3172,36 @@ platform :ios do
       identities_check = \`security find-identity -v -p codesigning "#{actual_keychain_path}" 2>&1\`
       UI.message("Valid codesigning identities in CI keychain:\\n#{identities_check.strip}")
 
+      all_identities_check = \`security find-identity -p codesigning "#{actual_keychain_path}" 2>&1\`
+      if !identities_check.include?("Distribution:") && all_identities_check.include?("Distribution:")
+        UI.important("All codesigning identities (including unverified chain):\\n#{all_identities_check.strip}")
+      end
+
       # Collect SHA-1 fingerprints of valid Distribution identities (must have a matching private key)
       valid_sha1s = identities_check.scan(/([0-9A-F]{40})\\s+"(?:Apple|iPhone) Distribution:/i).flatten.map(&:upcase)
+      all_sha1s = all_identities_check.scan(/([0-9A-F]{40})\\s+"(?:Apple|iPhone) Distribution:/i).flatten.map(&:upcase)
+
+      # Also inspect all non-CA certs imported into the CI keychain for clear diagnostics (no private keys printed)
+      imported_certs_info = []
+      begin
+        pem_dump = \`security find-certificate -a -p "#{actual_keychain_path}" 2>/dev/null\`
+        pem_dump.scan(/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/m).each do |pem|
+          x = OpenSSL::X509::Certificate.new(pem)
+          subj = x.subject.to_s
+          next if subj.include?("Worldwide Developer Relations")
+          sha1 = Digest::SHA1.hexdigest(x.to_der).upcase
+          imported_certs_info << { sha1: sha1, subject: subj, issuer: x.issuer.to_s, expires: x.not_after.utc.iso8601 }
+        end
+      rescue => _ex
+      end
+      if imported_certs_info.any?
+        UI.message("Non-CA certificates found in CI keychain after .p12 import:")
+        imported_certs_info.each do |ci|
+          UI.message("  - SHA1=#{ci[:sha1]} | Subject=#{ci[:subject]} | Issuer=#{ci[:issuer]} | Expires=#{ci[:expires]}")
+        end
+      else
+        UI.important("No non-CA certificates were found in CI keychain after importing IOS_DIST_SIGNING_KEY_P12_BASE64.")
+      end
 
       active_dist_certs = begin
         require "spaceship"
@@ -3183,28 +3214,40 @@ platform :ios do
 
       if active_dist_certs
         active_by_sha1 = {}
+        UI.message("Active Apple Distribution certificates on Developer Portal (#{active_dist_certs.length}):")
         active_dist_certs.each do |c|
           next unless c.certificate_content && !c.certificate_content.empty?
           begin
             x509 = OpenSSL::X509::Certificate.new(Base64.decode64(c.certificate_content))
             sha1 = Digest::SHA1.hexdigest(x509.to_der).upcase
             active_by_sha1[sha1] = c.id
+            UI.message("  - ID=#{c.id} | SHA1=#{sha1} | Name=#{c.display_name || c.name} | Expires=#{x509.not_after.utc.iso8601}")
           rescue => _ex
           end
         end
 
         found_sha1 = valid_sha1s.find { |s| active_by_sha1.key?(s) }
+        unverified_match = found_sha1 ? nil : all_sha1s.find { |s| active_by_sha1.key?(s) }
+
         if found_sha1
           matched_cert_id = active_by_sha1[found_sha1]
           UI.success("Verified secret .p12 matches active Apple Distribution certificate #{matched_cert_id}.")
+        elsif unverified_match
+          matched_cert_id = active_by_sha1[unverified_match]
+          UI.important("Secret .p12 identity SHA1=#{unverified_match} matches active cert #{matched_cert_id}, but macOS chain validation flagged it (check WWDR intermediates / system trust). Attempting to continue with #{matched_cert_id}.")
         else
           active_ids = active_dist_certs.map(&:id).join(", ")
-          UI.important("Secret .p12 did NOT match any active Apple Distribution certificate (found #{valid_sha1s.length} valid local Distribution identity/identities; active portal cert IDs: #{active_ids}).")
+          cert_only_match = imported_certs_info.find { |ci| active_by_sha1.key?(ci[:sha1]) }
+          if cert_only_match
+            UI.important("Secret .p12 contains active cert #{active_by_sha1[cert_only_match[:sha1]]} (SHA1=#{cert_only_match[:sha1]}), BUT no paired private key was found in the keychain. Re-export the certificate WITH its private key as .p12.")
+          else
+            UI.important("Secret .p12 did NOT match any active Apple Distribution certificate (found #{valid_sha1s.length} valid local Distribution identity/identities; active portal cert IDs: #{active_ids}).")
+          end
           if active_dist_certs.length < 3
             UI.message("Fewer than 3 Distribution certificates exist on Apple Developer Portal; falling back to creating a fresh certificate...")
             should_fetch_cert = true
           else
-            UI.user_error!("IOS_DIST_SIGNING_KEY_P12_BASE64 does not match any of the 3 active Apple Distribution certificates (#{active_ids}), and Apple's 3-cert limit is reached. Either update the secret with a .p12 matching one of those active certs, OR revoke one unused cert at https://developer.apple.com/account/resources/certificates/list and re-run.")
+            UI.user_error!("IOS_DIST_SIGNING_KEY_P12_BASE64 does not provide a valid signing identity matching any of the 3 active Apple Distribution certificates (#{active_ids}), and Apple's 3-cert limit is reached. Update the secret with a .p12 (certificate + private key) matching one of those active certs, OR revoke one unused cert at https://developer.apple.com/account/resources/certificates/list and re-run.")
           end
         end
       elsif valid_sha1s.empty?
@@ -3285,6 +3328,10 @@ platform :ios do
     # Resolve the exact Distribution signing identity from the CI keychain (supports Apple Distribution & iPhone Distribution)
     identities_out = \`security find-identity -v -p codesigning "#{actual_keychain_path}" 2>/dev/null\`
     dist_match = identities_out.match(/"((?:Apple|iPhone) Distribution:[^"]+)"/)
+    if dist_match.nil?
+      identities_all = \`security find-identity -p codesigning "#{actual_keychain_path}" 2>/dev/null\`
+      dist_match = identities_all.match(/"((?:Apple|iPhone) Distribution:[^"]+)"/)
+    end
     signing_identity = dist_match ? dist_match[1] : "Apple Distribution"
 
     UI.message("Targeting Apple Developer Team ID: #{team_id} (Version #{app_version}, Build #{build_number})")
