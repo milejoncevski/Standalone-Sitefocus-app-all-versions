@@ -381,7 +381,7 @@ jobs:
           import glob, re
           apps = [p for p in glob.glob("/Applications/Xcode_2*.app") if not re.search(r"beta|rc", p, re.I)]
           def ver(p):
-              m = re.search(r"Xcode_([0-9]+(?:\.[0-9]+)*)", p)
+              m = re.search(r"Xcode_([0-9]+(?:\\.[0-9]+)*)", p)
               return tuple(int(x) for x in m.group(1).split(".")) if m else (0,)
           apps.sort(key=ver)
           print(apps[-1] if apps else "")
